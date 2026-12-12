@@ -37,8 +37,48 @@
           <release>23</release>
         </configuration>
       </plugin>
+      
+      <plugin>
+      	<groupId>com.redgate.flyway</groupId>
+	    <artifactId>flyway-maven-plugin</artifactId>
+	    <version>${flyway-maven-plugin.version}</version>
+	    
+    	<configuration>
+    		<url>${env.DB_URL}</url>
+	        <user>${env.DB_USER}</user>
+	        <password>${env.DB_PASSWORD}</password>
+
+    		<locations>
+	            <location>
+	                filesystem:${project.basedir}/apartment-infrastructure/src/main/resources/db/migration
+	            </location>
+	        </locations>
+	        
+	        <validateMigrationNaming>true</validateMigrationNaming>
+    	</configuration>
+    	
+    	<dependencies>
+	        <dependency>
+	            <groupId>com.redgate.flyway</groupId>
+	            <artifactId>flyway-database-postgresql</artifactId>
+	            <version>${flyway-database-postgresql.version}</version>
+	        </dependency>
+
+	        <dependency>
+	            <groupId>org.postgresql</groupId>
+	            <artifactId>postgresql</artifactId>
+	            <version>${postgresql.version}</version>
+	        </dependency>
+	    </dependencies>
+      </plugin>
     </plugins>
   </build>
+  <pluginRepositories>
+    <pluginRepository>
+        <id>redgate</id>
+        <url>https://download.red-gate.com/maven/release</url>
+    </pluginRepository>
+</pluginRepositories>
   <modules>
     <module>apartment-shared</module>
     <module>apartment-domain</module> 
