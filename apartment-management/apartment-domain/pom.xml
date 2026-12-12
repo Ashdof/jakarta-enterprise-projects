@@ -10,7 +10,6 @@
   </parent>
   <groupId>com.amoaful.apartment_management</groupId>
   <artifactId>apartment-domain</artifactId>
-  <version>1.0.0</version>
   <name>apartment-domain</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

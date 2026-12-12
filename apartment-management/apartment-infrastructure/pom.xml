@@ -10,11 +10,32 @@
   </parent>
   <groupId>com.amoaful.apartment_management</groupId>
   <artifactId>apartment-infrastructure</artifactId>
-  <version>1.0.0</version>
   <name>apartment-infrastructure</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <dependencies>
+  	<!-- In-Application Module Dependencies -->
+  	<dependency>
+  		<groupId>com.amoaful.apartment_management</groupId>
+		<artifactId>apartment-shared</artifactId>
+		<version>${project.version}</version>
+  	</dependency>
+  	<dependency>
+  		<groupId>com.amoaful.apartment_management</groupId>
+  		<artifactId>apartment-domain</artifactId>
+  		<version>${project.version}</version>
+  	</dependency>
+  	<dependency>
+  		<groupId>com.amoaful.apartment_management</groupId>
+  		<artifactId>apartment-application</artifactId>
+  		<version>${project.version}</version>
+  	</dependency>
+  	<!-- Other Dependencies -->
+  	<dependency>
+        <groupId>jakarta.platform</groupId>
+        <artifactId>jakarta.jakartaee-api</artifactId>
+        <scope>provided</scope>
+    </dependency>
   </dependencies>
 </project>
