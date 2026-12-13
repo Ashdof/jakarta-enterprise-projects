@@ -9,7 +9,7 @@ import com.amoaful.apartment_management.apartment_shared.util.NormaliseUtil;
 /**
  * List of Type of Apartment Units
  * 
- * @author Emmanual Enchill
+ * @author Emmanuel Enchill
  */
 public enum ApartmentUnitType {
 
@@ -34,7 +34,7 @@ public enum ApartmentUnitType {
 	}
 
 	public static Optional<ApartmentUnitType> fromLabel(String label) {
-		Objects.requireNonNull(label, "Label for apartment type cannot be null");
+		Objects.requireNonNull(label, "Label for apartment unit type cannot be null");
 		String normalised = NormaliseUtil.normaliseSpacedLabel(label);
 		return Arrays.stream(values())
 				.filter(type -> type.label.equalsIgnoreCase(normalised))
