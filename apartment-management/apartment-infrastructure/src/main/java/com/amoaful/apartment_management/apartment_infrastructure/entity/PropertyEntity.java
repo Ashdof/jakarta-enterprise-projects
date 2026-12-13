@@ -9,7 +9,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
@@ -220,18 +219,6 @@ public class PropertyEntity {
 	}
 
 	/* ================== AUXILIARY METHODS ================== */
-
-	@PrePersist
-    public void onCreate() {
-        if (id == null) {
-        	id = UUID.randomUUID();
-        }
-
-        LocalDateTime now = LocalDateTime.now();
-        this.createdAt = now;
-        this.updatedAt = now;
-        this.active = true;
-    }
 
 	@PreUpdate
     public void preUpdate() {
