@@ -9,7 +9,7 @@ import com.amoaful.apartment_management.apartment_shared.util.NormaliseUtil;
 /**
  * List of Type of Apartment Units
  * 
- * @author Emmanual Enchill
+ * @author Emmanuel Enchill
  */
 public enum ApartmentUnitType {
 
