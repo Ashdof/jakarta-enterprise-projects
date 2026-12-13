@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
+import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,7 +24,7 @@ import jakarta.validation.constraints.Size;
  */
 @Entity
 @Table(name = "property_table")
-public class PropertyEntity {
+public class PropertyEntity implements Identity {
 
 	@NotNull(message = "Property identifier must not be null")
 	@Column(name="id", nullable=false, updatable=false, unique=true)
@@ -96,6 +97,7 @@ public class PropertyEntity {
 	
 	/* ================== GETTERS ================== */
 
+	@Override
 	public UUID getId() {
 		return id;
 	}
