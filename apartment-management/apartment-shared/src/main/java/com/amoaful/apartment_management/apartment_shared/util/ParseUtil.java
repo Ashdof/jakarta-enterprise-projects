@@ -38,7 +38,7 @@ public class ParseUtil {
      *     Prefer to use the <b>STRICT</b> mode in processes involving existing
      *     objects from the datasource. Example processes:
      *     <ul>
-     *         <i>Updating objects with sensitive fields</i>
+     *         <i>Updating objects</i>
      *         <i>Initializing lazy objects in fetch utility</i>
      *         <i>Merging object attributes during modification</i>
      *     </ul>
@@ -50,5 +50,23 @@ public class ParseUtil {
      */
     public static <T extends Identity> boolean isStrictNullOrBlank(T value) {
         return value == null || value.getId() == null;
+    }
+    
+    /**
+     * Moderately check whether the provided entity object is null but skip ID
+     * <p>
+     *     Prefer to use the <b>MOD</b> mode in processes involving new
+     *     objects from the client. Example processes:
+     *     <ul>
+     *         <i>Persisting new objects</i>
+     *     </ul>
+     * </p>
+     *
+     * @param value the object
+     * @return true if either the object is null or its ID is null or blank
+     * @param <T> generic object
+     */
+    public static <T extends Identity> boolean isModNullOrBlank(T value) {
+        return value == null;
     }
 }
