@@ -46,4 +46,22 @@ public class NormaliseUtil {
                 .replaceAll("^-|-$", " ")
                 .toLowerCase(Locale.ROOT);
 	}
+	
+	/**
+	 * Normalise the provided {@code baseValue} into lower-case values, removing all non-aphabetic 
+	 * characters
+	 * @param inputValue the input value to normalise
+	 * @return the normalised input value
+	 */
+	public static String normaliseNonSpacedLabel(String inputValue) {
+		if (ParseUtil.isNullOrBlank(inputValue)) {
+			return "";
+		}
+		return inputValue.trim()
+                .replaceAll("[^a-zA-Z0-9 _-]", "")
+                .replaceAll("\\s+", "")
+                .replaceAll("[/\\\\]", "")
+                .replaceAll("^-|-$", "")
+                .toLowerCase(Locale.ROOT);
+	}
 }
