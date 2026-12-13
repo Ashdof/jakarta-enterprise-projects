@@ -140,11 +140,16 @@ public class Property implements Identity {
 		this.totalFloors = builder.totalFloors;
 		this.description = builder.description;
 		this.active = builder.active;
-		this.createdAt = builder.createdAt;
-		this.updatedAt = builder.updatedAt;
-		this.id = builder.id;
+		this.createdAt = builder.createdAt != null ? builder.createdAt : LocalDateTime.now();
+		this.updatedAt = builder.updatedAt != null ? builder.updatedAt : LocalDateTime.now();
+		this.id = builder.id != null ? builder.id : UUID.randomUUID();
 		this.createdBy = builder.createdBy;
 		this.updatedBy = builder.updatedBy;
+	}
+
+	public static PropertyBuilder entityBuilder(String code, String name, ApartmentType type, String address, String country, 
+			String region, String city, Integer totalFloors) {
+		return new PropertyBuilder(code, name, type, address, country, region, city, totalFloors);
 	}
 
 	public static class PropertyBuilder {
@@ -191,21 +196,6 @@ public class Property implements Identity {
 			this.active = active;
 			return this;
 		}
-
-		public PropertyBuilder createdAt(LocalDateTime createdAt) {
-			this.createdAt = createdAt;
-			return this;
-		}
-		
-		public PropertyBuilder updatedAt(LocalDateTime updatedAt) {
-			this.updatedAt = updatedAt;
-			return this;
-		}
-		
-		public PropertyBuilder id(UUID id) {
-			this.id = id;
-			return this;
-		}
 		
 		public PropertyBuilder createdBy(UUID createdBy) {
 			this.createdBy = createdBy;
@@ -217,7 +207,7 @@ public class Property implements Identity {
 			return this;
 		}
 
-		public Property builder() {
+		public Property build() {
 			return new Property(this);
 		}
 	}
