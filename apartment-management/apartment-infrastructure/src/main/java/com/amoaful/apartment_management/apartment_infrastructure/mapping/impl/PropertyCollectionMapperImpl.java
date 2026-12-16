@@ -10,11 +10,14 @@ import com.amoaful.apartment_management.apartment_infrastructure.entity.Property
 import com.amoaful.apartment_management.apartment_infrastructure.mapping.PropertyCollectionMapper;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * Implementation of {@link PropertyCollectionMapper} Interface
  * 
  * @author Emmanuel Enchill
  */
+@ApplicationScoped 
 public class PropertyCollectionMapperImpl implements PropertyCollectionMapper {
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertyCollectionMapperImpl.class);

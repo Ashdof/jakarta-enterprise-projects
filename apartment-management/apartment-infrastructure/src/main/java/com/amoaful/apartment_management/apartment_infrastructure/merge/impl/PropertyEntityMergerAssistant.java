@@ -9,11 +9,14 @@ import com.amoaful.apartment_management.apartment_infrastructure.entity.Property
 import com.amoaful.apartment_management.apartment_infrastructure.merge.EntityMergerAssistant;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * Implementation of {@link EntityMergerAssistant} Interface for {@link PropertyEntity} Entity
  * 
  * @author Emmanuel Enchill
  */
+@ApplicationScoped 
 public class PropertyEntityMergerAssistant implements EntityMergerAssistant<PropertyEntity> {
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertyEntityMergerAssistant.class);

@@ -8,11 +8,14 @@ import com.amoaful.apartment_management.apartment_infrastructure.entity.Property
 import com.amoaful.apartment_management.apartment_infrastructure.mapping.PropertySingleMapper;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 /**
  * Implementation of {@link PropertySingleMapper} Interface
  * 
  * @author Emmanuel Enchill
  */
+@ApplicationScoped
 public class PropertySingleMapperImpl implements PropertySingleMapper {
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertySingleMapperImpl.class);
