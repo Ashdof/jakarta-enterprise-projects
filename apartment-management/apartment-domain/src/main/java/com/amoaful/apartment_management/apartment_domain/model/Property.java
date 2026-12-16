@@ -8,7 +8,7 @@ import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
 /**
- * Entity to Model a Property Business Context
+ * Entity to Model a Property in Business Context
  * 
  * @author Emmanuel Enchill
  */

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS property_table (
 	region VARCHAR(255) NOT NULL,
 	city VARCHAR(255) NOT NULL,
 	total_floors INT DEFAULT 0,
-	property_description TEXT,
+	property_description VARCHAR(1200),
 	is_active BOOLEAN DEFAULT true,
 	created_by UUID,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
