@@ -6,6 +6,6 @@ package com.amoaful.apartment_management.apartment_infrastructure.merge;
  * 
  * @author Emmanuel Enchill 
  */
-public interface EntityMergerAssistant<T> {
-	void merge(T source, T target);
+public interface EntityMergerAssistant<T, E> {
+	void merge(T target, E source);
 }

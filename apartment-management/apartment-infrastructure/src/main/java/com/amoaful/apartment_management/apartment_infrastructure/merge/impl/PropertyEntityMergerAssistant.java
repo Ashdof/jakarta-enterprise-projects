@@ -5,6 +5,7 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.amoaful.apartment_management.apartment_domain.model.Property;
 import com.amoaful.apartment_management.apartment_infrastructure.entity.PropertyEntity;
 import com.amoaful.apartment_management.apartment_infrastructure.merge.EntityMergerAssistant;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
@@ -17,12 +18,12 @@ import jakarta.enterprise.context.ApplicationScoped;
  * @author Emmanuel Enchill
  */
 @ApplicationScoped 
-public class PropertyEntityMergerAssistant implements EntityMergerAssistant<PropertyEntity> {
+public class PropertyEntityMergerAssistant implements EntityMergerAssistant<PropertyEntity, Property> {
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertyEntityMergerAssistant.class);
 
 	@Override
-	public void merge(PropertyEntity source, PropertyEntity target) {
+	public void merge(PropertyEntity target, Property source) {
 		if (ParseUtil.isStrictNullOrBlank(source) || ParseUtil.isStrictNullOrBlank(target)) {
 			LOGGER.error("The source or target property entity object to merge is invalid.");
 			throw new IllegalArgumentException("Something went wrong. Please contact support.");
