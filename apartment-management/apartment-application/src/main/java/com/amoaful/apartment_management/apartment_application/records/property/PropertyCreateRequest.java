@@ -1,5 +1,7 @@
 package com.amoaful.apartment_management.apartment_application.records.property;
 
+import java.util.UUID;
+
 import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
 
 import jakarta.validation.constraints.NotBlank;
@@ -47,5 +49,8 @@ public record PropertyCreateRequest(
 		Integer totalFloors,
 		
 		@Size(max=1200, message = "Property description must not exceed 1200 characters")
-		String description
+		String description,
+		
+		@NotNull(message = "Identifier of user must not be null")
+		UUID createdBy
 ) {}
