@@ -21,10 +21,10 @@ public class PropertyCollectionMapperImpl implements PropertyCollectionMapper {
 
 	@Override
 	public List<Property> toDomainList(List<PropertyEntity> entityList) {
-		LOGGER.info("Map collection of property domain entities to their persistence entities");
+		LOGGER.info("Map collection of persistence property entities to their domain entities");
 
 		if (ParseUtil.isNullOrBlank(entityList)) {
-			LOGGER.error("The property persistence entities to map to their domain context entities are invalid");
+			LOGGER.error("The persistence property entities to map to their domain context entities are invalid");
 			throw new IllegalArgumentException("Something went wrong. Your request could not be processed");
 		}
 
@@ -46,16 +46,16 @@ public class PropertyCollectionMapperImpl implements PropertyCollectionMapper {
 						.build();
 				}).toList();
 		
-		LOGGER.info("Mapped collection of property persistence entities to their domain entities");
+		LOGGER.info("Mapped collection of persistence property entities to their domain entities");
 		return objList;
 	}
 
 	@Override
 	public List<PropertyEntity> toEntityList(List<Property> entityList) {
-		LOGGER.info("Map collection of property domain entities to their persistence entities");
+		LOGGER.info("Map collection of domain property entities to their persistence entities");
 		
 		if (ParseUtil.isNullOrBlank(entityList)) {
-			LOGGER.error("The property domain entities to map to their persistence context entities are invalid");
+			LOGGER.error("The domain property entities to map to their persistence context entities are invalid");
 			throw new IllegalArgumentException("Something went wrong. Your request could not be processed");
 		}
 		
@@ -88,7 +88,7 @@ public class PropertyCollectionMapperImpl implements PropertyCollectionMapper {
 					return obj;
 				}).toList();
 
-		LOGGER.info("Mapped collection of property domain entities to their persistence entities");
+		LOGGER.info("Mapped collection of domain property entities to their persistence entities");
 		return objList;
 	}
 

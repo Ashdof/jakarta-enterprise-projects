@@ -19,7 +19,7 @@ public class PropertySingleMapperImpl implements PropertySingleMapper {
 
 	@Override
 	public Property toDomain(PropertyEntity entity) {
-		LOGGER.info("Map a single property domain entity to persistence entity");
+		LOGGER.info("Map a single persistence property entity to domain entity");
 		
 		if (ParseUtil.isStrictNullOrBlank(entity)) {
 			LOGGER.error("The property entity to map to its domain context entity is invalid");
@@ -41,7 +41,7 @@ public class PropertySingleMapperImpl implements PropertySingleMapper {
 				.description(entity.getDescription())
 				.build();
 		
-		LOGGER.info("Mapped a single property domain entity to its persistence entity");
+		LOGGER.info("Mapped a single persistence property entity to its domain entity");
 		return obj;
 	}
 
