@@ -7,7 +7,7 @@ import java.util.List;
  * 
  * @author Emmanuel Enchill
  */
-public interface CollectionMapper<E, R> {
+public interface ResponseCollectionMapper<E, R> {
 
 	/**
 	 * Map a domain entity object to an API response record object 
