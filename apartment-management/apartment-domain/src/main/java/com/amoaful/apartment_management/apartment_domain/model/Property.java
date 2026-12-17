@@ -95,6 +95,68 @@ public class Property implements Identity {
 		return updatedBy;
 	}
 
+	/* ================== SETTERS ================== */
+	
+	public void setId(UUID id) {
+		this.id = id;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setType(ApartmentType type) {
+		this.type = type;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
+	public void setRegion(String region) {
+		this.region = region;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public void setTotalFloors(Integer totalFloors) {
+		this.totalFloors = totalFloors;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	public void setActive(boolean active) {
+		this.active = active;
+	}
+
+	public void setCreatedBy(UUID createdBy) {
+		this.createdBy = createdBy;
+	}
+
+	public void setUpdatedBy(UUID updatedBy) {
+		this.updatedBy = updatedBy;
+	}
+
 	/* ================== AUXILIARY METHODS ================== */
 
 	@Override
@@ -204,6 +266,11 @@ public class Property implements Identity {
 		
 		public PropertyBuilder updatedBy(UUID updatedBy) {
 			this.updatedBy = updatedBy;
+			return this;
+		}
+		
+		public PropertyBuilder id(UUID id) {
+			this.id = id; 
 			return this;
 		}
 
