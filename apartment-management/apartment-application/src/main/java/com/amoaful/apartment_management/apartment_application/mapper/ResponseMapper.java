@@ -3,23 +3,23 @@ package com.amoaful.apartment_management.apartment_application.mapper;
 import java.util.List;
 
 /**
- * Interface for Mapping Collection of API Requests, Responses and Domain Entities
+ * Interface for Mapping Domain Entity to API Response
  * 
  * @author Emmanuel Enchill
  */
-public interface ResponseCollectionMapper<E, R> {
+public interface ResponseMapper<E, R> {
 
 	/**
 	 * Map a domain entity object to an API response record object 
 	 * @param response the API response record
-	 * @param entity the domain entity
+	 * @return the mapped response record object
 	 */
-	void toResponse(R response, E entity);
+	R toResponse(E entity);
 
 	/**
 	 * Map collection of domain entity objects to collection of API response record objects
 	 * @param response collection of the API response record objects
-	 * @param entity collection of the domain entity objects
+	 * @return the mapped response collection objects
 	 */
-	void toResponseList(List<R> responseList, List<E> entityList);
+	List<R> toResponseList(List<E> entityList);
 }
