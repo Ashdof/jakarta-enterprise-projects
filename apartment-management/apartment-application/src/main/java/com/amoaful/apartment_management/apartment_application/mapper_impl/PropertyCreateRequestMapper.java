@@ -48,10 +48,12 @@ public class PropertyCreateRequestMapper implements RequestMapper<Property, Prop
 		String country = request.country().trim().toLowerCase(Locale.ROOT);
 		String region = request.region().trim().toLowerCase(Locale.ROOT);
 		String city = request.city().trim().toLowerCase(Locale.ROOT);
+		String description = ParseUtil.isNullOrBlank(request.description()) ? 
+				"" : request.description().trim().toLowerCase(Locale.ROOT);
 
 		Property entity = Property.entityBuilder(code, name, propertyType, address, country, region, city, request.totalFloors())
 			.createdBy(request.createdBy())
-			.description((ParseUtil.isNullOrBlank(request.description()) ? "" : request.description()))
+			.description(description)
 			.build();
 
 		LOGGER.info("Mapped a property-create-request record to domain entity");
@@ -83,10 +85,12 @@ public class PropertyCreateRequestMapper implements RequestMapper<Property, Prop
 					String country = request.country().trim().toLowerCase(Locale.ROOT);
 					String region = request.region().trim().toLowerCase(Locale.ROOT);
 					String city = request.city().trim().toLowerCase(Locale.ROOT);
+					String description = ParseUtil.isNullOrBlank(request.description()) ? 
+							"" : request.description().trim().toLowerCase(Locale.ROOT);
 
 					return Property.entityBuilder(code, name, propertyType, address, country, region, city, request.totalFloors())
 						.createdBy(request.createdBy())
-						.description((ParseUtil.isNullOrBlank(request.description()) ? "" : request.description()))
+						.description(description)
 						.build();
 				}).toList();
 
