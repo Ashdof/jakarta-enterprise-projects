@@ -3,7 +3,7 @@ package com.amoaful.apartment_management.apartment_application.mapper;
 import java.util.List;
 
 /**
- * Interface for Mapping Single API Request, and Domain Entity
+ * Interface for Mapping API Request to Domain Entity
  * 
  * @author Emmanuel Enchill
  */
