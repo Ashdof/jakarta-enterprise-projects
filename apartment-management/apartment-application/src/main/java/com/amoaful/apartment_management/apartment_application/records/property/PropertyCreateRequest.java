@@ -26,7 +26,7 @@ public record PropertyCreateRequest(
 		
 		@NotBlank
 		@Size(max=60, message = "Property apartment type must not exceed 60 characters")
-		ApartmentType type,
+		String type,
 
 		@NotBlank
 		@Size(max=500, message = "Property address must not exceed 500 characters")
