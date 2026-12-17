@@ -10,12 +10,12 @@ import java.util.List;
 public interface CollectionMapper<E, R> {
 
 	/**
-	 * Map collection of API request record objects to collection of domain entity objects
-	 * @param entityList collection of the domain entity objects
-	 * @param requestList collection of the API request record objects
+	 * Map a domain entity object to an API response record object 
+	 * @param response the API response record
+	 * @param entity the domain entity
 	 */
-	void toEntityList(List<E> entityList, List<R> requestList);
-	
+	void toResponse(R response, E entity);
+
 	/**
 	 * Map collection of domain entity objects to collection of API response record objects
 	 * @param response collection of the API response record objects
