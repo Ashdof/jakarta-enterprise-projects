@@ -25,7 +25,7 @@ public record PropertyUpdateRequest(
 		String name,
 		
 		@Size(max=60, message = "Property apartment type must not exceed 60 characters")
-		ApartmentType type,
+		String type,
 
 		@Size(max=500, message = "Property address must not exceed 500 characters")
 		String address,
@@ -44,6 +44,8 @@ public record PropertyUpdateRequest(
 		
 		@Size(max=1200, message = "Property description must not exceed 1200 characters")
 		String description,
+		
+		boolean active,
 
 		@NotNull(message = "Identifier of user must not be null")
 		UUID updatedBy
