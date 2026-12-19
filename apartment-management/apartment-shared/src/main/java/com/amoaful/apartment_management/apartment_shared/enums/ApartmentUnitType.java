@@ -29,7 +29,7 @@ public enum ApartmentUnitType {
 		this.label = Objects.requireNonNull(label, "Label for apartment unit type cannot be null");
 	}
 	
-	public String getLlabel() {
+	public String getLabel() {
 		return label;
 	}
 
