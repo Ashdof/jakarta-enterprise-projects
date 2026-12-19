@@ -1,4 +1,4 @@
-package com.amoaful.apartment_management.apartment_shared.enums;
+package com.amoaful.apartment_management.apartment_shared.enums.other;
 
 import java.util.Arrays;
 import java.util.Objects;
