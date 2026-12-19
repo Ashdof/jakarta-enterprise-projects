@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.ApartmentUnitType;
 import com.amoaful.apartment_management.apartment_shared.enums.UnitStatusType;
+import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentUnitType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
 /**
