@@ -51,6 +51,12 @@ public class PropertyRepositoryImpl implements PropertyRepository {
 		this.entityMapper = Objects.requireNonNull(entityMapper, "Collection mapper for property entity cannot be null"); 
 	}
 
+	public PropertyRepositoryImpl() {
+		this.mergerAssistant = null;
+		this.domainMapper = null;
+		this.entityMapper = null;
+	}
+
 	@Override
 	public Property persist(Property entity) {
 		LOGGER.info("Persist property entity object");
