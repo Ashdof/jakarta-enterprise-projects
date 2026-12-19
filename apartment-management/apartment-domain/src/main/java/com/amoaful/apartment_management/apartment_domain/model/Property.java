@@ -179,7 +179,7 @@ public class Property implements Identity {
         return "\n[Property]\n" +
                 "Code: " + this.code + "\n" +
                 "Name: " + this.name + "\n" +
-                "Apartment type: " + this.type.getLlabel() + "\n" +
+                "Apartment type: " + this.type.getLabel() + "\n" +
                 "Address: " + this.address + "\n" +
                 "Country: " + this.country + "\n" +
                 "Region: " + this.region + "\n" +

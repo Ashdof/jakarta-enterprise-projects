@@ -26,7 +26,7 @@ public enum RentStatusType {
 		this.label = Objects.requireNonNull(label, "Label for rent status type cannot be null");
 	}
 	
-	public String getLlabel() {
+	public String getLabel() {
 		return label;
 	}
 

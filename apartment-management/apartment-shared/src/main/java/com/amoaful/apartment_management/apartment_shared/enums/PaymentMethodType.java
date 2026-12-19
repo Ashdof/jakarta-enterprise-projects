@@ -26,7 +26,7 @@ public enum PaymentMethodType {
 		this.label = Objects.requireNonNull(label, "Label for payment method type cannot be null");
 	}
 
-	public String getLlabel() {
+	public String getLabel() {
 		return label;
 	}
 

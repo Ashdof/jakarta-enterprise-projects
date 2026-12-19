@@ -27,7 +27,7 @@ public enum NationalIdType {
 		this.label = Objects.requireNonNull(label, "Label for national identification type cannot be null");
 	}
 	
-	public String getLlabel() {
+	public String getLabel() {
 		return label;
 	}
 

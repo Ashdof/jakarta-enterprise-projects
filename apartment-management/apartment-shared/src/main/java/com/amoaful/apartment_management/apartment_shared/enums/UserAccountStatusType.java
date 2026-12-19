@@ -24,7 +24,7 @@ public enum UserAccountStatusType {
 		this.label = Objects.requireNonNull(label, "Label for user account status type cannot be null");
 	}
 	
-	public String getLlabel() {
+	public String getLabel() {
 		return label;
 	}
 
