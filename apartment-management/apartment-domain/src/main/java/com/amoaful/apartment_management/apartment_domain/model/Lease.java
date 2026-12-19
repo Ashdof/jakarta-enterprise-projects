@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.LeaseStatusType;
+import com.amoaful.apartment_management.apartment_shared.enums.status.LeaseStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 

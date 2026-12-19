@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.UserAccountStatusType;
 import com.amoaful.apartment_management.apartment_shared.enums.access.UserRole;
+import com.amoaful.apartment_management.apartment_shared.enums.status.UserAccountStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
 /**

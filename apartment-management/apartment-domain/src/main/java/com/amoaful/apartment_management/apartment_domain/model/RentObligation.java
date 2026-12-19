@@ -7,7 +7,7 @@ import java.time.YearMonth;
 import java.util.Objects;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.RentStatusType;
+import com.amoaful.apartment_management.apartment_shared.enums.status.RentStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
 /**
