@@ -24,7 +24,7 @@ public class PropertyEntityMapper implements EntityMapper<PropertyEntity, Proper
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertyEntityMapper.class);
 
 	@Override
-	public PropertyEntity toDntity(Property domain) {
+	public PropertyEntity toEntity(Property domain) {
 		LOGGER.info("Map a single property domain object to its persistence entity object");
 
 		if (ParseUtil.isStrictNullOrBlank(domain)) {
