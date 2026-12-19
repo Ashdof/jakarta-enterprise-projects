@@ -14,7 +14,7 @@ public interface EntityMapper<E, D> {
 	 * @param domain the domain object
 	 * @return the mapped persistence entity object
 	 */
-	E toDntity(D domain);
+	E toEntity(D domain);
 
 	/**
 	 * Map a collection of domain objects to a collection of persistence entity objects 
