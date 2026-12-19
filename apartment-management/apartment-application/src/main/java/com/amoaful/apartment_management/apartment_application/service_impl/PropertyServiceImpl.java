@@ -12,7 +12,7 @@ import com.amoaful.apartment_management.apartment_application.records.property.P
 import com.amoaful.apartment_management.apartment_application.service.PropertyService;
 import com.amoaful.apartment_management.apartment_domain.model.Property;
 import com.amoaful.apartment_management.apartment_domain.repository.PropertyRepository;
-import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
+import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;

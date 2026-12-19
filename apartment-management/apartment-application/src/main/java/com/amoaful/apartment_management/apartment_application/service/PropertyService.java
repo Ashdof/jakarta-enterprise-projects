@@ -7,7 +7,7 @@ import com.amoaful.apartment_management.apartment_application.records.property.P
 import com.amoaful.apartment_management.apartment_application.records.property.PropertyResponse;
 import com.amoaful.apartment_management.apartment_application.records.property.PropertyUpdateRequest;
 import com.amoaful.apartment_management.apartment_domain.model.Property;
-import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
+import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
 
 /**
  * Service Interface for {@link Property} Object

@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_domain.model.Property;
-import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
+import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
 
 /**
  * Repository Interface for {@link Property} Entity

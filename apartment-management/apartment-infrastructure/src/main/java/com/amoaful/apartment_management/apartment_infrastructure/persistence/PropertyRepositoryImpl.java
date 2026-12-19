@@ -15,7 +15,7 @@ import com.amoaful.apartment_management.apartment_infrastructure.entity.Property
 import com.amoaful.apartment_management.apartment_infrastructure.mapping.DomainMapper;
 import com.amoaful.apartment_management.apartment_infrastructure.mapping.EntityMapper;
 import com.amoaful.apartment_management.apartment_infrastructure.merge.EntityMergerAssistant;
-import com.amoaful.apartment_management.apartment_shared.enums.ApartmentType;
+import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.enterprise.context.ApplicationScoped;
