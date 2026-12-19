@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.PaymentMethodType;
+import com.amoaful.apartment_management.apartment_shared.enums.other.PaymentMethodType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
 /**
