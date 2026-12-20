@@ -276,7 +276,7 @@ public class LeaseEntity implements Identity {
 		rentObligationList.add(entity);
 	}
 
-	public void removeRent(RentObligationEntity entity) {
+	public void removeRentObligation(RentObligationEntity entity) {
 		if (ParseUtil.isStrictNullOrBlank(entity)) {
 			return;
 		}
