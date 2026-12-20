@@ -17,6 +17,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 
 /**
@@ -41,6 +42,7 @@ public class TenantEntity implements Identity {
 	private String firstname;
 	
 	@NotNull(message = "Email address of tenant must not be null and must be unique")
+	@Email
 	@Column(name="email_address", nullable=false, unique=true)
 	private String emailAddress;
 	
