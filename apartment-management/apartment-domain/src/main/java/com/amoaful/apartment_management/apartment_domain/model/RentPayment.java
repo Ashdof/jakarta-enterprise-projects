@@ -22,7 +22,7 @@ public class RentPayment implements Identity {
 	private BigDecimal amountPaid;
 	private LocalDate datePaid;
 	private PaymentMethodType paymentMethod;
-	private String recordedBy;
+	private UserAccount recordedBy;
 	private String notes;
 	private boolean active;
 	private UUID createdBy;
@@ -58,7 +58,7 @@ public class RentPayment implements Identity {
 		return paymentMethod;
 	}
 
-	public String getRecordedBy() {
+	public UserAccount getRecordedBy() {
 		return recordedBy;
 	}
 
@@ -112,7 +112,7 @@ public class RentPayment implements Identity {
 		this.paymentMethod = paymentMethod;
 	}
 
-	public void setRecordedBy(String recordedBy) {
+	public void setRecordedBy(UserAccount recordedBy) {
 		this.recordedBy = recordedBy;
 	}
 
@@ -187,19 +187,19 @@ public class RentPayment implements Identity {
     }
     
     public static RentPaymentBuilder builder(RentObligation obligation, String reference, BigDecimal amountPaid, LocalDate datePaid, 
-			PaymentMethodType paymentMethod, String recordedBy, String notes) {
+			PaymentMethodType paymentMethod, UserAccount recordedBy, String notes) {
     	return new RentPaymentBuilder(obligation, reference, amountPaid, datePaid, paymentMethod, recordedBy, notes);
     }
 
     public static class RentPaymentBuilder {
-    	
+
     	// Required fields
     	private final RentObligation obligation;
     	private final String reference;
     	private final BigDecimal amountPaid;
     	private final LocalDate datePaid;
     	private final PaymentMethodType paymentMethod;
-    	private final String recordedBy;
+    	private final UserAccount recordedBy;
     	private final String notes;
     	
     	// Optional fields
@@ -211,7 +211,7 @@ public class RentPayment implements Identity {
     	private LocalDateTime updatedAt;
     	
     	public RentPaymentBuilder(RentObligation obligation, String reference, BigDecimal amountPaid, LocalDate datePaid, 
-    			PaymentMethodType paymentMethod, String recordedBy, String notes) {
+    			PaymentMethodType paymentMethod, UserAccount recordedBy, String notes) {
     		this.obligation = Objects.requireNonNull(obligation, "Rent obligation for rent payment must not be null");
     		this.reference = Objects.requireNonNull(reference, "Rent payment reference must not be null");
     		this.amountPaid = Objects.requireNonNull(amountPaid, "Rent amount paid must not be null");
