@@ -1,15 +1,19 @@
 package com.amoaful.apartment_management.apartment_infrastructure.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import jakarta.validation.constraints.Min;
@@ -93,6 +97,9 @@ public class PropertyEntity implements Identity {
 	@Column(name = "version", nullable = false)
 	private Long version;
 	
+	@OneToMany(mappedBy="property")
+	private List<ApartmentUnitEntity> apartmentUnits = new ArrayList<>();
+	
 	public PropertyEntity() {}
 	
 	/* ================== GETTERS ================== */
@@ -158,6 +165,13 @@ public class PropertyEntity implements Identity {
 		return updatedBy;
 	}
 	
+	public List<ApartmentUnitEntity> getApartmentUnits() {
+		if (ParseUtil.isNullOrBlank(apartmentUnits)) {
+			apartmentUnits = new ArrayList<>();
+		}
+		return apartmentUnits;
+	}
+	
 	/* ================== SETTERS ================== */
 
 	public void setId(UUID id) {
@@ -218,5 +232,31 @@ public class PropertyEntity implements Identity {
 
 	public void setUpdatedBy(UUID updatedBy) {
 		this.updatedBy = updatedBy;
+	}
+
+	protected void setApartmentUnits(List<ApartmentUnitEntity> apartmentUnits) {
+		this.apartmentUnits = apartmentUnits;
+	}
+	
+	/* ================== COLLECTION MANAGEMENT ================== */
+	
+	public void addApartmentUnit(ApartmentUnitEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (apartmentUnits.contains(entity)) {
+			return;
+		}
+		apartmentUnits.add(entity);
+	}
+	
+	public void removeApartmentUnit(ApartmentUnitEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (!apartmentUnits.contains(entity)) {
+			return;
+		}
+		apartmentUnits.remove(entity);
 	}
 }
