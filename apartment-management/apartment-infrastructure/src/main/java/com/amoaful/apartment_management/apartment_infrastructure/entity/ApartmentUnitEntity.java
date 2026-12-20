@@ -2,12 +2,15 @@ package com.amoaful.apartment_management.apartment_infrastructure.entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_domain.model.Property;
 import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentUnitType;
 import com.amoaful.apartment_management.apartment_shared.enums.status.UnitStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,6 +19,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotNull;
@@ -99,6 +103,9 @@ public class ApartmentUnitEntity implements Identity {
 	@JoinColumn(name="property_id", nullable=false)
 	private Property property;
 	
+	@OneToMany(mappedBy = "apartmentUnit")
+	private List<LeaseEntity> leaseList = new ArrayList<>();
+	
 	public ApartmentUnitEntity() {}
 	
 	/* ================== GETTERS ================== */
@@ -166,9 +173,12 @@ public class ApartmentUnitEntity implements Identity {
 	public LocalDateTime getUpdatedAt() {
 		return updatedAt;
 	}
-
-	public Long getVersion() {
-		return version;
+	
+	public List<LeaseEntity> getLeaseList() {
+		if (ParseUtil.isNullOrBlank(leaseList)) {
+			leaseList = new ArrayList<>();
+		}
+		return leaseList;
 	}
 
 	/* ================== SETTERS ================== */
@@ -237,7 +247,29 @@ public class ApartmentUnitEntity implements Identity {
 		this.updatedAt = updatedAt;
 	}
 
-	public void setVersion(Long version) {
-		this.version = version;
+	protected void setLeaseList(List<LeaseEntity> leaseList) {
+		this.leaseList = leaseList;
+	}
+	
+	/* ================== COLLECTION MANAGEMENT ================== */
+	
+	public void addLease(LeaseEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (leaseList.contains(entity)) {
+			return;
+		}
+		leaseList.add(entity);
+	}
+	
+	public void removeLease(LeaseEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (!leaseList.contains(entity)) {
+			return;
+		}
+		leaseList.remove(entity);
 	}
 }
