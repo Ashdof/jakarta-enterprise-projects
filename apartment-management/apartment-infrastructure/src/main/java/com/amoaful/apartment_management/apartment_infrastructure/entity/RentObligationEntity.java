@@ -4,11 +4,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_domain.model.Lease;
 import com.amoaful.apartment_management.apartment_shared.enums.status.RentStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,6 +20,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotNull;
@@ -80,6 +84,9 @@ public class RentObligationEntity implements Identity {
 	@JoinColumn(name="lease_id", nullable=false)
 	private Lease lease;
 	
+	@OneToMany(mappedBy = "obligation")
+	public List<RentPaymentEntity> rentPaymentList = new ArrayList<>();
+
 	public RentObligationEntity() {}
 	
 	/* ================== GETTERS ================== */
@@ -132,6 +139,13 @@ public class RentObligationEntity implements Identity {
 		return lease;
 	}
 	
+	public List<RentPaymentEntity> getRentPaymentList() {
+		if (ParseUtil.isNullOrBlank(rentPaymentList)) {
+			rentPaymentList = new ArrayList<>();
+		}
+		return rentPaymentList;
+	}
+	
 	/* ================== SETTERS ================== */
 
 	public void setId(UUID id) {
@@ -181,5 +195,30 @@ public class RentObligationEntity implements Identity {
 	public void setLease(Lease lease) {
 		this.lease = lease;
 	}
+
+	protected void setRentPaymentList(List<RentPaymentEntity> rentPaymentList) {
+		this.rentPaymentList = rentPaymentList;
+	}
 	
+	/* ================== COLLECTION MANAGEMENT ================== */
+
+	public void addRentPayment(RentPaymentEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (rentPaymentList.contains(entity)) {
+			return;
+		}
+		rentPaymentList.add(entity);
+	}
+
+	public void removeRentPayment(RentPaymentEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (!rentPaymentList.contains(entity)) {
+			return;
+		}
+		rentPaymentList.remove(entity);
+	}
 }
