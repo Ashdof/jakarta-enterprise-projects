@@ -30,6 +30,7 @@ public class Tenant implements Identity {
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
 	private LocalDateTime updatedAt;
+	private Lease lease;
 
 	public Tenant() {}
 	
@@ -99,6 +100,10 @@ public class Tenant implements Identity {
 		return updatedAt;
 	}
 	
+	public Lease getLease() {
+		return lease;
+	}
+	
 	/* ================== SETTERS ================== */
 
 	public void setId(UUID id) {
@@ -161,6 +166,10 @@ public class Tenant implements Identity {
 		this.updatedAt = updatedAt;
 	}
 	
+	public void setLease(Lease entity) {
+		this.lease = entity;
+	}
+	
 	/* ================== AUXILIARY METHODS ================== */
 
 	@Override
@@ -203,6 +212,7 @@ public class Tenant implements Identity {
     	this.emergencyName = builder.emergencyName;
     	this.emergencyContact = builder.emergencyContact;
     	this.statusType = builder.statusType;
+    	this.lease = builder.lease;
     	this.active = builder.active;
     	this.createdBy = builder.createdBy;
     	this.createdAt = builder.createdAt != null ? builder.createdAt : LocalDateTime.now();
@@ -229,6 +239,7 @@ public class Tenant implements Identity {
     	private final TenantStatusType statusType;
 
     	// Optional fields
+    	private Lease lease;
     	private UUID id;
     	private boolean active;
     	private UUID createdBy;
@@ -252,6 +263,11 @@ public class Tenant implements Identity {
     	
     	/* ========== OPTIONAL PROPERTIES ========== */
     	
+    	public TenantBuilder lease(Lease entity) {
+    		this.lease = entity;
+    		return this;
+    	}
+
     	public TenantBuilder id(UUID id) {
     		this.id = id;
     		return this;
