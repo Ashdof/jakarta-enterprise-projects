@@ -19,14 +19,21 @@ public enum UserRole {
 	            Permission.VIEW_PROPERTY,
 	            Permission.CREATE_TENANT,
 	            Permission.UPDATE_TENANT,
-	            Permission.MANAGE_TENANTS,
+	            Permission.VIEW_TENANT,
+	            Permission.DELETE_TENANT,
+	            Permission.RESTORE_TENANT,
 	            Permission.CREATE_LEASE,
 	            Permission.UPDATE_LEASE,
-	            Permission.MANAGE_LEASES,
+	            Permission.VIEW_LEASE,
 	            Permission.RECORD_RENT_PAYMENT,
 	            Permission.VIEW_RENT_PAYMENTS,
+	            Permission.UPDATE_RENT_PAYMENT,
 	            Permission.VIEW_FINANCIAL_REPORTS,
-	            Permission.MANAGE_USER_ACCOUNTS
+	            Permission.CREATE_USER_ACCOUNT,
+	            Permission.VIEW_USER_ACCOUNT,
+	            Permission.UPDATE_USER_ACCOUNT,
+	            Permission.DELETE_USER_ACCOUNT,
+	            Permission.RESTORE_USER_ACCOUNT
 	        )
 	    ),
 
@@ -36,10 +43,10 @@ public enum UserRole {
 	            Permission.VIEW_PROPERTY,
 	            Permission.CREATE_TENANT,
 	            Permission.UPDATE_TENANT,
-	            Permission.MANAGE_TENANTS,
+	            Permission.VIEW_TENANT,
 	            Permission.CREATE_LEASE,
 	            Permission.UPDATE_LEASE,
-	            Permission.MANAGE_LEASES
+	            Permission.VIEW_LEASE
 	        )
 	    ),
 
