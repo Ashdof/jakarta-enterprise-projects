@@ -3,12 +3,15 @@ package com.amoaful.apartment_management.apartment_infrastructure.entity;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_domain.model.ApartmentUnit;
 import com.amoaful.apartment_management.apartment_domain.model.Tenant;
 import com.amoaful.apartment_management.apartment_shared.enums.status.LeaseStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,6 +20,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotNull;
@@ -100,6 +104,9 @@ public class LeaseEntity implements Identity {
 	@JoinColumn(name = "apartment_unit_id", nullable = false)
 	private ApartmentUnit apartmentUnit;
 	
+	@OneToMany(mappedBy = "lease")
+	private List<RentObligationEntity> rentObligationList = new ArrayList<>();
+	
 	public LeaseEntity() {}
 	
 	/* ================== GETTERS ================== */
@@ -170,6 +177,13 @@ public class LeaseEntity implements Identity {
 
 	public ApartmentUnit getApartmentUnit() {
 		return apartmentUnit;
+	}
+	
+	public List<RentObligationEntity> getRentObligationList() {
+		if (ParseUtil.isNullOrBlank(rentObligationList)) {
+			rentObligationList = new ArrayList<>();
+		}
+		return rentObligationList;
 	}
 	
 	/* ================== SETTERS ================== */
@@ -244,5 +258,31 @@ public class LeaseEntity implements Identity {
 
 	public void setApartmentUnit(ApartmentUnit apartmentUnit) {
 		this.apartmentUnit = apartmentUnit;
+	}
+
+	protected void setRentObligationList(List<RentObligationEntity> rentObligationList) {
+		this.rentObligationList = rentObligationList;
+	}
+	
+	/* ================== COLLECTION MANAGEMENT ================== */
+
+	public void addRentObligation(RentObligationEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (rentObligationList.contains(entity)) {
+			return;
+		}
+		rentObligationList.add(entity);
+	}
+
+	public void removeRent(RentObligationEntity entity) {
+		if (ParseUtil.isStrictNullOrBlank(entity)) {
+			return;
+		}
+		if (!rentObligationList.contains(entity)) {
+			return;
+		}
+		rentObligationList.remove(entity);
 	}
 }
