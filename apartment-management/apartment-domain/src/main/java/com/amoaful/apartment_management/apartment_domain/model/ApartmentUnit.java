@@ -101,7 +101,7 @@ public class ApartmentUnit implements Identity {
 		return updatedAt;
 	}
 	
-	/* ================== GETTERS ================== */
+	/* ================== SETTERS ================== */
 
 	public void setId(UUID id) {
 		this.id = id;
@@ -195,8 +195,7 @@ public class ApartmentUnit implements Identity {
                 "Bathroom count: " + this.bathroomCount + "\n" +
                 "Floor area: " + this.floorArea + "\n" +
                 "Monthly rent: " + this.monthlyRent + "\n" +
-                "Status: " + this.statusType.getLabel() + "\n" + 
-                "Occupied: " + (this.active ? "Yes" : "No") + 
+                "Status: " + this.statusType.getLabel() + "\n" +
                 "Created at: " + this.createdAt;
     }
 
