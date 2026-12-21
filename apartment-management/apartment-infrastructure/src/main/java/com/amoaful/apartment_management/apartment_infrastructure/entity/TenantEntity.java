@@ -56,7 +56,7 @@ public class TenantEntity implements Identity {
 	private NationalIdType idType;
 	
 	@NotNull(message = "National identification number of tenant must not be null")
-	@Column(name="number", nullable=false, unique=true)
+	@Column(name="identity_number", nullable=false, unique=true)
 	private String idNumber;
 
 	@NotNull(message = "Emergency person name of tenant must not be null")
