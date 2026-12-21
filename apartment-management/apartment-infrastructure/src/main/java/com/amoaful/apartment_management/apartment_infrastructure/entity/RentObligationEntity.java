@@ -40,16 +40,16 @@ public class RentObligationEntity implements Identity {
 	private UUID id;
 	
 	@NotNull(message = "Reference number for rent obligation must not be null and must be unique")
-	@Column(name="number", nullable=false, unique=true)
+	@Column(name="reference_number", nullable=false, unique=true)
 	private String referenceNumber;
 	
 	@NotNull(message = "Billing period for rent obligation must not be null")
-	@Column(name="number", nullable=false)
+	@Column(name="billing_period", nullable=false)
 	private YearMonth billingPeriod;
 	
 	@NotNull(message = "Amount due for rent obligation must not be null")
 	@Positive(message = "Amount due for rent obligation must be a positive value")
-	@Column(name="monthly_rent", nullable=false)
+	@Column(name="amount_due", nullable=false)
 	private BigDecimal amountDue;
 	
 	@NotNull(message = "Due date for rent obligation must not be null")
