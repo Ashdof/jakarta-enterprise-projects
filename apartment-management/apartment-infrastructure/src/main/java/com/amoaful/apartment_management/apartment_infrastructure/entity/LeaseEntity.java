@@ -41,7 +41,7 @@ public class LeaseEntity implements Identity {
 	
 	@NotNull(message = "Lease number must not be null and must be unique")
 	@Column(name="number", nullable=false, unique=true)
-	private String leaseNumber;
+	private String number;
 	
 	@NotNull(message = "Lease start date must not be null")
 	@Column(name="start_date", nullable=false)
@@ -115,8 +115,8 @@ public class LeaseEntity implements Identity {
 		return id;
 	}
 
-	public String getLeaseNumber() {
-		return leaseNumber;
+	public String getNumber() {
+		return number;
 	}
 
 	public LocalDate getStartDate() {
@@ -192,8 +192,8 @@ public class LeaseEntity implements Identity {
 		this.id = id;
 	}
 
-	public void setLeaseNumber(String leaseNumber) {
-		this.leaseNumber = leaseNumber;
+	public void setNumber(String number) {
+		this.number = number;
 	}
 
 	public void setStartDate(LocalDate startDate) {
