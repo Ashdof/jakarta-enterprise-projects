@@ -43,11 +43,11 @@ public class UserAccountEntity implements Identity {
 	private String emailAddress;
 	
 	@NotNull(message = "Phone number for user account must not be null")
-	@Column(name="number", nullable=false)
+	@Column(name="phone_number", nullable=false)
 	private String phoneNumber;
 	
 	@NotNull(message = "Password for user account must not be null")
-	@Column(name="number", nullable=false)
+	@Column(name="password", nullable=false)
 	private String password;
 	
 	@NotNull(message = "Status type for user account must not be null")
@@ -57,11 +57,11 @@ public class UserAccountEntity implements Identity {
 	
 	@NotNull(message = "Role type for user account must not be null")
 	@Enumerated(EnumType.STRING)
-	@Column(name="lease_status", nullable=false)
+	@Column(name="user_role", nullable=false)
 	private UserRole userRole;
-	
+
 	@NotNull(message = "Last logged-in period must not be null")
-	@Column(name="end_date", nullable=false)
+	@Column(name="last_logged_in", nullable=false)
 	private LocalDateTime lastLoggedinAt;
 	
 	@Column(name="is_active", nullable=false)

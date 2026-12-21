@@ -35,7 +35,7 @@ public class RentPaymentEntity implements Identity {
 	private UUID id;
 	
 	@NotNull(message = "Reference for rent payment must not be null")
-	@Column(name="last_name", nullable=false)
+	@Column(name="reference", nullable=false)
 	private String reference;
 	
 	@NotNull(message = "Amount paid for rent payment must not be null")
