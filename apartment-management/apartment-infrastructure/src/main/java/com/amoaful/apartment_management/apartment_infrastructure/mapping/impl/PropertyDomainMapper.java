@@ -42,7 +42,9 @@ public class PropertyDomainMapper implements DomainMapper<Property, PropertyEnti
 					entity.getCity(), 
 					entity.getTotalFloors())
 				.active(entity.isActive())
+				.createdAt(entity.getCreatedAt())
 				.createdBy(entity.getCreatedBy())
+				.updatedAt(entity.getUpdatedAt())
 				.updatedBy(entity.getUpdatedBy())
 				.description(entity.getDescription())
 				.build();
@@ -72,7 +74,9 @@ public class PropertyDomainMapper implements DomainMapper<Property, PropertyEnti
 							entity.getCity(), 
 							entity.getTotalFloors())
 						.active(entity.isActive())
+						.createdAt(entity.getCreatedAt())
 						.createdBy(entity.getCreatedBy())
+						.updatedAt(entity.getUpdatedAt())
 						.updatedBy(entity.getUpdatedBy())
 						.description(entity.getDescription())
 						.build();
