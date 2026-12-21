@@ -74,8 +74,7 @@ public class PropertyEntity implements Identity {
 	@Column(name="total_floors", nullable=false)
 	private Integer totalFloors;
 
-	@Size(max=1200, message = "Property description must not exceed 1200 characters")
-	@Column(name="property_description")
+	@Column(name="property_description", columnDefinition = "TEXT")
 	private String description;
 
 	@Column(name="is_active", nullable=false)
