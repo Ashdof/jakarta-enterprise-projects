@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_domain.model.Lease;
 import com.amoaful.apartment_management.apartment_shared.enums.status.RentStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
@@ -82,7 +81,7 @@ public class RentObligationEntity implements Identity {
 	
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name="lease_id", nullable=false)
-	private Lease lease;
+	private LeaseEntity lease;
 	
 	@OneToMany(mappedBy = "obligation")
 	public List<RentPaymentEntity> rentPaymentList = new ArrayList<>();
@@ -135,7 +134,7 @@ public class RentObligationEntity implements Identity {
 		return updatedAt;
 	}
 
-	public Lease getLease() {
+	public LeaseEntity getLease() {
 		return lease;
 	}
 	
@@ -192,7 +191,7 @@ public class RentObligationEntity implements Identity {
 		this.updatedAt = updatedAt;
 	}
 
-	public void setLease(Lease lease) {
+	public void setLease(LeaseEntity lease) {
 		this.lease = lease;
 	}
 
