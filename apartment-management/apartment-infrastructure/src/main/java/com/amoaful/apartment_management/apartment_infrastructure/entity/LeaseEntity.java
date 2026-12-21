@@ -74,7 +74,7 @@ public class LeaseEntity implements Identity {
 	@Column(name="termination_date")
 	private LocalDate terminationDate;
 	
-	@Column(name="termination_date", columnDefinition = "TEXT")
+	@Column(name="termination_reason", columnDefinition = "TEXT")
 	private String terminationReason;
 
 	@Column(name="is_active", nullable=false)
