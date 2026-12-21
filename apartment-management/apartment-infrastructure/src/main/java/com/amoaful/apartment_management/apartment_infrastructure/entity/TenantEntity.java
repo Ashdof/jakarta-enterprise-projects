@@ -47,7 +47,7 @@ public class TenantEntity implements Identity {
 	private String emailAddress;
 	
 	@NotNull(message = "Phone number of tenant must not be null and must be unique")
-	@Column(name="number", nullable=false, unique=true)
+	@Column(name="phone_number", nullable=false, unique=true)
 	private String phoneNumber;
 	
 	@NotNull(message = "National identification type of tenant must not be null")
@@ -60,16 +60,16 @@ public class TenantEntity implements Identity {
 	private String idNumber;
 
 	@NotNull(message = "Emergency person name of tenant must not be null")
-	@Column(name="number", nullable=false)
+	@Column(name="emergency_person_name", nullable=false)
 	private String emergencyName;
 	
 	@NotNull(message = "Emergency person contact of tenant must not be null")
-	@Column(name="number", nullable=false)
+	@Column(name="emergency_person_contact", nullable=false)
 	private String emergencyContact;
 	
 	@NotNull(message = "Status type of tenant must not be null")
 	@Enumerated(EnumType.STRING)
-	@Column(name="lease_status", nullable=false)
+	@Column(name="tenant_status", nullable=false)
 	private TenantStatusType statusType;
 	
 	@Column(name="is_active", nullable=false)
