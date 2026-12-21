@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_domain.model.Property;
 import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentUnitType;
 import com.amoaful.apartment_management.apartment_shared.enums.status.UnitStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
@@ -101,7 +100,7 @@ public class ApartmentUnitEntity implements Identity {
 	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name="property_id", nullable=false)
-	private Property property;
+	private PropertyEntity property;
 	
 	@OneToMany(mappedBy = "apartmentUnit")
 	private List<LeaseEntity> leaseList = new ArrayList<>();
@@ -114,7 +113,7 @@ public class ApartmentUnitEntity implements Identity {
 		return id;
 	}
 
-	public Property getProperty() {
+	public PropertyEntity getProperty() {
 		return property;
 	}
 
@@ -187,7 +186,7 @@ public class ApartmentUnitEntity implements Identity {
 		this.id = id;
 	}
 
-	public void setProperty(Property property) {
+	public void setProperty(PropertyEntity property) {
 		this.property = property;
 	}
 
