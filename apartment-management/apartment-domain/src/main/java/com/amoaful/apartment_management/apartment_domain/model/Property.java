@@ -259,8 +259,18 @@ public class Property implements Identity {
 			return this;
 		}
 		
+		public PropertyBuilder createdAt(LocalDateTime createdAt) {
+			this.createdAt = createdAt; 
+			return this;
+		}
+		
 		public PropertyBuilder createdBy(UUID createdBy) {
 			this.createdBy = createdBy;
+			return this;
+		}
+
+		public PropertyBuilder updatedAt(LocalDateTime updatedAt) {
+			this.updatedAt = updatedAt; 
 			return this;
 		}
 		
