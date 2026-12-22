@@ -270,7 +270,7 @@ public class UserAccount implements Identity {
     		return this;
     	}
     	
-    	public UserAccount builder() {
+    	public UserAccount build() {
     		return new UserAccount(this);
     	}
     }
