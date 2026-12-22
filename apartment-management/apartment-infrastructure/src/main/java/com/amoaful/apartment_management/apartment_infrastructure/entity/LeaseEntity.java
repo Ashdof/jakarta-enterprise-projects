@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_domain.model.ApartmentUnit;
-import com.amoaful.apartment_management.apartment_domain.model.Tenant;
 import com.amoaful.apartment_management.apartment_shared.enums.status.LeaseStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
@@ -98,11 +96,11 @@ public class LeaseEntity implements Identity {
 	
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "tenant_id", nullable = false)
-	private Tenant tenant;
+	private TenantEntity tenant;
 	
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "apartment_unit_id", nullable = false)
-	private ApartmentUnit apartmentUnit;
+	private ApartmentUnitEntity apartmentUnit;
 	
 	@OneToMany(mappedBy = "lease")
 	private List<RentObligationEntity> rentObligationList = new ArrayList<>();
@@ -171,11 +169,11 @@ public class LeaseEntity implements Identity {
 		return updatedAt;
 	}
 
-	public Tenant getTenant() {
+	public TenantEntity getTenant() {
 		return tenant;
 	}
 
-	public ApartmentUnit getApartmentUnit() {
+	public ApartmentUnitEntity getApartmentUnit() {
 		return apartmentUnit;
 	}
 	
@@ -252,11 +250,11 @@ public class LeaseEntity implements Identity {
 		this.version = version;
 	}
 
-	public void setTenant(Tenant tenant) {
+	public void setTenant(TenantEntity tenant) {
 		this.tenant = tenant;
 	}
 
-	public void setApartmentUnit(ApartmentUnit apartmentUnit) {
+	public void setApartmentUnit(ApartmentUnitEntity apartmentUnit) {
 		this.apartmentUnit = apartmentUnit;
 	}
 
