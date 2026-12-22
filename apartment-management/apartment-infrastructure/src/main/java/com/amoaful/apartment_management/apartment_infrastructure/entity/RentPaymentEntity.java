@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_domain.model.RentObligation;
 import com.amoaful.apartment_management.apartment_shared.enums.other.PaymentMethodType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
 
@@ -77,7 +76,7 @@ public class RentPaymentEntity implements Identity {
 	
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "rent_obligation_id", nullable = false)
-	private RentObligation obligation;
+	private RentObligationEntity obligation;
 	
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "user_account_id", nullable = false)
@@ -131,7 +130,7 @@ public class RentPaymentEntity implements Identity {
 		return updatedAt;
 	}
 
-	public RentObligation getObligation() {
+	public RentObligationEntity getObligation() {
 		return obligation;
 	}
 
@@ -185,7 +184,7 @@ public class RentPaymentEntity implements Identity {
 		this.updatedAt = updatedAt;
 	}
 
-	public void setObligation(RentObligation obligation) {
+	public void setObligation(RentObligationEntity obligation) {
 		this.obligation = obligation;
 	}
 
