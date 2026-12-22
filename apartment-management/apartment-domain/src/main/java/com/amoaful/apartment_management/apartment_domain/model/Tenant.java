@@ -1,12 +1,14 @@
 package com.amoaful.apartment_management.apartment_domain.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
 import com.amoaful.apartment_management.apartment_shared.enums.other.NationalIdType;
 import com.amoaful.apartment_management.apartment_shared.enums.status.TenantStatusType;
 import com.amoaful.apartment_management.apartment_shared.service.Identity;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 /**
  * Tenant Class in Domain Context
@@ -30,7 +32,7 @@ public class Tenant implements Identity {
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
 	private LocalDateTime updatedAt;
-	private Lease lease;
+	private List<Lease> leaseList;
 
 	public Tenant() {}
 	
@@ -100,8 +102,8 @@ public class Tenant implements Identity {
 		return updatedAt;
 	}
 	
-	public Lease getLease() {
-		return lease;
+	public List<Lease> getLeaseList() {
+		return leaseList;
 	}
 	
 	/* ================== SETTERS ================== */
@@ -166,10 +168,32 @@ public class Tenant implements Identity {
 		this.updatedAt = updatedAt;
 	}
 	
-	public void setLease(Lease entity) {
-		this.lease = entity;
+	protected void setLeaseList(List<Lease> entityList) {
+		this.leaseList = entityList;
 	}
 	
+	/* ================== COLLECTION MANAGEMENT ================== */
+	
+	public void addLease(Lease entity) {
+		if (ParseUtil.isModNullOrBlank(entity)) {
+			return;
+		}
+		if (leaseList.contains(entity)) {
+			return;
+		}
+		leaseList.add(entity);
+	}
+	
+	public void removeLease(Lease entity) {
+		if (ParseUtil.isModNullOrBlank(entity)) {
+			return;
+		}
+		if (!leaseList.contains(entity)) {
+			return;
+		}
+		leaseList.remove(entity);
+	}
+
 	/* ================== AUXILIARY METHODS ================== */
 
 	@Override
@@ -212,7 +236,7 @@ public class Tenant implements Identity {
     	this.emergencyName = builder.emergencyName;
     	this.emergencyContact = builder.emergencyContact;
     	this.statusType = builder.statusType;
-    	this.lease = builder.lease;
+    	this.leaseList = builder.leaseList;
     	this.active = builder.active;
     	this.createdBy = builder.createdBy;
     	this.createdAt = builder.createdAt != null ? builder.createdAt : LocalDateTime.now();
@@ -239,7 +263,7 @@ public class Tenant implements Identity {
     	private final TenantStatusType statusType;
 
     	// Optional fields
-    	private Lease lease;
+    	private List<Lease> leaseList;
     	private UUID id;
     	private boolean active;
     	private UUID createdBy;
@@ -263,8 +287,8 @@ public class Tenant implements Identity {
     	
     	/* ========== OPTIONAL PROPERTIES ========== */
     	
-    	public TenantBuilder lease(Lease entity) {
-    		this.lease = entity;
+    	public TenantBuilder leaseList(List<Lease> entityList) {
+    		this.leaseList = entityList;
     		return this;
     	}
 
