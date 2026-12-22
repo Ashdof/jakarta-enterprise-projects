@@ -6,12 +6,15 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.amoaful.apartment_management.apartment_domain.model.ApartmentUnit;
 import com.amoaful.apartment_management.apartment_domain.model.Lease;
+import com.amoaful.apartment_management.apartment_domain.model.Tenant;
 import com.amoaful.apartment_management.apartment_infrastructure.entity.LeaseEntity;
 import com.amoaful.apartment_management.apartment_infrastructure.mapping.DomainMapper;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 /**
  * Implementation of {@link DomainMapper} for Mapping {@link LeaseEntity} to 
@@ -24,6 +27,15 @@ public class LeaseDomainMapper implements DomainMapper<Lease, LeaseEntity> {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LeaseDomainMapper.class);
 
+	private final TenantDomainMapper tenantMapper;
+	private final ApartmentUnitDomainMapper unitMapper;
+	
+	@Inject
+	public LeaseDomainMapper(TenantDomainMapper tenantMapper, ApartmentUnitDomainMapper unitMapper) {
+		this.tenantMapper = Objects.requireNonNull(tenantMapper, "Domain mapper for tenant must not be null");
+		this.unitMapper = Objects.requireNonNull(unitMapper, "Domain mapper for apartment unit must not be null");
+	}
+	
 	@Override
 	public Lease toDomain(LeaseEntity entity) {
 		LOGGER.info("Map a single persistence lease entity object to its domain context object");
@@ -32,10 +44,13 @@ public class LeaseDomainMapper implements DomainMapper<Lease, LeaseEntity> {
 			LOGGER.error("The persistence lease entity object to map to its domain context object is invalid");
 			throw new IllegalArgumentException("Something went wrong. Your request could not be processed");
 		}
+		
+		Tenant tenant = tenantMapper.toDomain(entity.getTenant());
+		ApartmentUnit apartmentUnit = unitMapper.toDomain(entity.getApartmentUnit());
 
 		Lease obj = Lease.builder(
-					entity.getTenant(), 
-					entity.getApartmentUnit(), 
+					tenant, 
+					apartmentUnit, 
 					entity.getNumber(), 
 					entity.getStartDate(), 
 					entity.getEndDate(), 
@@ -69,9 +84,11 @@ public class LeaseDomainMapper implements DomainMapper<Lease, LeaseEntity> {
 		List<Lease> objList = entityList.stream()
 				.filter(Objects::nonNull)
 				.map(entity -> {
+					Tenant tenant = tenantMapper.toDomain(entity.getTenant());
+					ApartmentUnit apartmentUnit = unitMapper.toDomain(entity.getApartmentUnit());
 					Lease obj = Lease.builder(
-							entity.getTenant(), 
-							entity.getApartmentUnit(), 
+							tenant, 
+							apartmentUnit, 
 							entity.getNumber(), 
 							entity.getStartDate(), 
 							entity.getEndDate(), 
