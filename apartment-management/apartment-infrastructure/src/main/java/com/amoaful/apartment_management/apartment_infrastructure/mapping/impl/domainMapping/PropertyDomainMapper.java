@@ -1,4 +1,4 @@
-package com.amoaful.apartment_management.apartment_infrastructure.mapping.impl;
+package com.amoaful.apartment_management.apartment_infrastructure.mapping.impl.domainMapping;
 
 import java.util.List;
 
