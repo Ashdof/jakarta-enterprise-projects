@@ -20,9 +20,9 @@ import jakarta.enterprise.context.ApplicationScoped;
  * @author Emmanuel Enchill
  */
 @ApplicationScoped
-public class LeaseEntityDomainMapper implements DomainMapper<Lease, LeaseEntity> {
+public class LeaseDomainMapper implements DomainMapper<Lease, LeaseEntity> {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(LeaseEntityDomainMapper.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(LeaseDomainMapper.class);
 
 	@Override
 	public Lease toDomain(LeaseEntity entity) {
