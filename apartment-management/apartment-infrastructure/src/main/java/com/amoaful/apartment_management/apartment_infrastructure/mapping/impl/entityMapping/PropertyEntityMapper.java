@@ -32,51 +32,52 @@ public class PropertyEntityMapper implements EntityMapper<PropertyEntity, Proper
 			throw new IllegalArgumentException("Something went wrong. Your request could not be processed");
 		}
 		
-		PropertyEntity obj = new PropertyEntity();
-		obj.setId(domain.getId());
-		
+		PropertyEntity entity = new PropertyEntity();
+		entity.setId(domain.getId());
+		entity.setActive(domain.isActive());
+
 		if (!ParseUtil.isNullOrBlank(domain.getCode())) {
-			obj.setCode(domain.getCode());
+			entity.setCode(domain.getCode());
 		}
 		if (!ParseUtil.isNullOrBlank(domain.getName())) {
-			obj.setName(domain.getName());
+			entity.setName(domain.getName());
 		}
 		if (domain.getType() != null) {
-			obj.setType(domain.getType());
+			entity.setType(domain.getType());
 		}
 		if (!ParseUtil.isNullOrBlank(domain.getAddress())) {
-			obj.setAddress(domain.getAddress());
+			entity.setAddress(domain.getAddress());
 		}
 		if (!ParseUtil.isNullOrBlank(domain.getCountry())) {
-			obj.setCountry(domain.getCountry());
+			entity.setCountry(domain.getCountry());
 		}
 		if (!ParseUtil.isNullOrBlank(domain.getRegion())) {
-			obj.setRegion(domain.getRegion());
+			entity.setRegion(domain.getRegion());
 		}
 		if (!ParseUtil.isNullOrBlank(domain.getCity())) {
-			obj.setCity(domain.getCity());
+			entity.setCity(domain.getCity());
 		}
 		if (domain.getTotalFloors() != null) {
-			obj.setTotalFloors(domain.getTotalFloors());
+			entity.setTotalFloors(domain.getTotalFloors());
 		}
 		if (domain.getCreatedAt() != null) {
-			obj.setCreatedAt(domain.getCreatedAt());
+			entity.setCreatedAt(domain.getCreatedAt());
 		}
 		if (!ParseUtil.isNullOrBlank(domain.getDescription())) {
-			obj.setDescription(domain.getDescription());
+			entity.setDescription(domain.getDescription());
 		}
 		if (domain.getUpdatedAt() != null) {
-			obj.setUpdatedAt(domain.getUpdatedAt());
+			entity.setUpdatedAt(domain.getUpdatedAt());
 		}
 		if (domain.getCreatedBy() != null) {
-			obj.setCreatedBy(domain.getCreatedBy());
+			entity.setCreatedBy(domain.getCreatedBy());
 		}
 		if (domain.getUpdatedBy() != null) {
-			obj.setUpdatedBy(domain.getUpdatedBy());
+			entity.setUpdatedBy(domain.getUpdatedBy());
 		}
 
 		LOGGER.info("Mapped a single domain property object to its persistence entity object");
-		return obj;
+		return entity;
 	}
 
 	@Override
@@ -90,48 +91,50 @@ public class PropertyEntityMapper implements EntityMapper<PropertyEntity, Proper
 		
 		List<PropertyEntity> objList = domainList.stream()
 				.map(domain -> {
-					PropertyEntity obj = new PropertyEntity();
-					obj.setId(domain.getId());
+					PropertyEntity entity = new PropertyEntity();
+					entity.setId(domain.getId());
+					entity.setActive(domain.isActive());
+
 					if (!ParseUtil.isNullOrBlank(domain.getCode())) {
-						obj.setCode(domain.getCode());
+						entity.setCode(domain.getCode());
 					}
 					if (!ParseUtil.isNullOrBlank(domain.getName())) {
-						obj.setName(domain.getName());
+						entity.setName(domain.getName());
 					}
 					if (domain.getType() != null) {
-						obj.setType(domain.getType());
+						entity.setType(domain.getType());
 					}
 					if (!ParseUtil.isNullOrBlank(domain.getAddress())) {
-						obj.setAddress(domain.getAddress());
+						entity.setAddress(domain.getAddress());
 					}
 					if (!ParseUtil.isNullOrBlank(domain.getCountry())) {
-						obj.setCountry(domain.getCountry());
+						entity.setCountry(domain.getCountry());
 					}
 					if (!ParseUtil.isNullOrBlank(domain.getRegion())) {
-						obj.setRegion(domain.getRegion());
+						entity.setRegion(domain.getRegion());
 					}
 					if (!ParseUtil.isNullOrBlank(domain.getCity())) {
-						obj.setCity(domain.getCity());
+						entity.setCity(domain.getCity());
 					}
 					if (domain.getTotalFloors() != null) {
-						obj.setTotalFloors(domain.getTotalFloors());
+						entity.setTotalFloors(domain.getTotalFloors());
 					}
 					if (domain.getCreatedAt() != null) {
-						obj.setCreatedAt(domain.getCreatedAt());
+						entity.setCreatedAt(domain.getCreatedAt());
 					}
 					if (!ParseUtil.isNullOrBlank(domain.getDescription())) {
-						obj.setDescription(domain.getDescription());
+						entity.setDescription(domain.getDescription());
 					}
 					if (domain.getUpdatedAt() != null) {
-						obj.setUpdatedAt(domain.getUpdatedAt());
+						entity.setUpdatedAt(domain.getUpdatedAt());
 					}
 					if (domain.getCreatedBy() != null) {
-						obj.setCreatedBy(domain.getCreatedBy());
+						entity.setCreatedBy(domain.getCreatedBy());
 					}
 					if (domain.getUpdatedBy() != null) {
-						obj.setUpdatedBy(domain.getUpdatedBy());
+						entity.setUpdatedBy(domain.getUpdatedBy());
 					}
-					return obj;
+					return entity;
 				}).toList();
 		
 		LOGGER.info("Mapped collection of domain property objects to their persistence entity objects");
