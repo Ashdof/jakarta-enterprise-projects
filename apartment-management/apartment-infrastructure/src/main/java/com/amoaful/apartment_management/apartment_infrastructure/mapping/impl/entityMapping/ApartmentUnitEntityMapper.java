@@ -44,12 +44,17 @@ public class ApartmentUnitEntityMapper implements EntityMapper<ApartmentUnitEnti
 		
 		ApartmentUnitEntity entity = new ApartmentUnitEntity();
 		
-		PropertyEntity prop = propertyMapper.toEntity(domain.getProperty());
-		entity.setProperty(prop);
-		
-		entity.setUnitType(domain.getUnitType());
 		entity.setId(domain.getId());
 		entity.setActive(domain.isActive());
+		
+		if (!ParseUtil.isStrictNullOrBlank(domain.getProperty())) {
+			PropertyEntity prop = propertyMapper.toEntity(domain.getProperty());
+			entity.setProperty(prop);
+		}
+		
+		if (domain.getUnitType() != null) {
+			entity.setUnitType(domain.getUnitType());
+		}
 		
 		if (!ParseUtil.isNullOrBlank(domain.getUnitNumber())) {
 			entity.setUnitNumber(domain.getUnitNumber());
@@ -105,12 +110,17 @@ public class ApartmentUnitEntityMapper implements EntityMapper<ApartmentUnitEnti
 				.map(domain -> {
 					ApartmentUnitEntity entity = new ApartmentUnitEntity();
 					
-					PropertyEntity prop = propertyMapper.toEntity(domain.getProperty());
-					entity.setProperty(prop);
-					
-					entity.setUnitType(domain.getUnitType());
 					entity.setId(domain.getId());
 					entity.setActive(domain.isActive());
+					
+					if (!ParseUtil.isStrictNullOrBlank(domain.getProperty())) {
+						PropertyEntity prop = propertyMapper.toEntity(domain.getProperty());
+						entity.setProperty(prop);
+					}
+					
+					if (domain.getUnitType() != null) {
+						entity.setUnitType(domain.getUnitType());
+					}
 					
 					if (!ParseUtil.isNullOrBlank(domain.getUnitNumber())) {
 						entity.setUnitNumber(domain.getUnitNumber());

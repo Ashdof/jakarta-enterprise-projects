@@ -50,11 +50,15 @@ public class LeaseEntityMapper implements EntityMapper<LeaseEntity, Lease> {
 		entity.setId(domain.getId());
 		entity.setActive(domain.isActive());
 		
-		TenantEntity tenant = tenantMapper.toEntity(domain.getTenant());
-		entity.setTenant(tenant);
+		if (!ParseUtil.isStrictNullOrBlank(domain.getTenant())) {
+			TenantEntity tenant = tenantMapper.toEntity(domain.getTenant());
+			entity.setTenant(tenant);
+		}
 		
-		ApartmentUnitEntity apartmentUnit = apartmentUnitMapper.toEntity(domain.getApartmentUnit());
-		entity.setApartmentUnit(apartmentUnit);
+		if (!ParseUtil.isStrictNullOrBlank(domain.getApartmentUnit())) {
+			ApartmentUnitEntity apartmentUnit = apartmentUnitMapper.toEntity(domain.getApartmentUnit());
+			entity.setApartmentUnit(apartmentUnit);
+		}
 		
 		if (!ParseUtil.isNullOrBlank(domain.getLeaseNumber())) {
 			entity.setNumber(domain.getLeaseNumber());
@@ -116,11 +120,15 @@ public class LeaseEntityMapper implements EntityMapper<LeaseEntity, Lease> {
 					entity.setId(domain.getId());
 					entity.setActive(domain.isActive());
 					
-					TenantEntity tenant = tenantMapper.toEntity(domain.getTenant());
-					entity.setTenant(tenant);
+					if (!ParseUtil.isStrictNullOrBlank(domain.getTenant())) {
+						TenantEntity tenant = tenantMapper.toEntity(domain.getTenant());
+						entity.setTenant(tenant);
+					}
 					
-					ApartmentUnitEntity apartmentUnit = apartmentUnitMapper.toEntity(domain.getApartmentUnit());
-					entity.setApartmentUnit(apartmentUnit);
+					if (!ParseUtil.isStrictNullOrBlank(domain.getApartmentUnit())) {
+						ApartmentUnitEntity apartmentUnit = apartmentUnitMapper.toEntity(domain.getApartmentUnit());
+						entity.setApartmentUnit(apartmentUnit);
+					}
 					
 					if (!ParseUtil.isNullOrBlank(domain.getLeaseNumber())) {
 						entity.setNumber(domain.getLeaseNumber());

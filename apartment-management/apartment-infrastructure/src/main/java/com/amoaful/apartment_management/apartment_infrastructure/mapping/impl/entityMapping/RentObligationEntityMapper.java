@@ -47,8 +47,10 @@ public class RentObligationEntityMapper implements EntityMapper<RentObligationEn
 		entity.setId(domain.getId());
 		entity.setActive(domain.isActive());
 
-		LeaseEntity lease = leaseMapper.toEntity(domain.getLease());
-		entity.setLease(lease);
+		if (!ParseUtil.isStrictNullOrBlank(domain.getLease())) {
+			LeaseEntity lease = leaseMapper.toEntity(domain.getLease());
+			entity.setLease(lease);
+		}
 		
 		if (!ParseUtil.isNullOrBlank(domain.getReferenceNumber())) {
 			entity.setReferenceNumber(domain.getReferenceNumber());
@@ -98,8 +100,10 @@ public class RentObligationEntityMapper implements EntityMapper<RentObligationEn
 					entity.setId(domain.getId());
 					entity.setActive(domain.isActive());
 
-					LeaseEntity lease = leaseMapper.toEntity(domain.getLease());
-					entity.setLease(lease);
+					if (!ParseUtil.isStrictNullOrBlank(domain.getLease())) {
+						LeaseEntity lease = leaseMapper.toEntity(domain.getLease());
+						entity.setLease(lease);
+					}
 					
 					if (!ParseUtil.isNullOrBlank(domain.getReferenceNumber())) {
 						entity.setReferenceNumber(domain.getReferenceNumber());
