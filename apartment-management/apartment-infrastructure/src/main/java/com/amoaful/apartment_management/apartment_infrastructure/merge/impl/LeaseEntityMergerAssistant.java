@@ -78,6 +78,21 @@ public class LeaseEntityMergerAssistant implements EntityMergerAssistant<LeaseEn
 			LOGGER.info("Update termination reason of lease entity");
 		}
 		
+		if (!Objects.equals(source.isActive(),  target.isActive())) {
+			target.setActive(source.isActive());
+			LOGGER.info("Update active status of lease entity");
+		}
+		
+		if (source.getUpdatedAt() != null && !Objects.equals(source.getUpdatedAt(),  target.getUpdatedAt())) {
+			target.setUpdatedAt(source.getUpdatedAt());
+			LOGGER.info("Update updated-at of lease entity");
+		}
+		
+		if (source.getUpdatedBy() != null && !Objects.equals(source.getUpdatedBy(),  target.getUpdatedBy())) {
+			target.setUpdatedBy(source.getUpdatedBy());
+			LOGGER.info("Update updated-by of lease entity");
+		}
+
 		// Composed entities
 		if (Persistence.getPersistenceUtil().isLoaded(source.getTenant()) && !ParseUtil.isStrictNullOrBlank(source.getTenant())) {
 			TenantEntity entity = entityManager.find(TenantEntity.class, source.getTenant().getId());
