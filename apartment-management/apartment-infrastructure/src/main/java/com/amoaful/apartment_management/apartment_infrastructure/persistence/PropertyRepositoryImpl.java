@@ -73,7 +73,7 @@ public class PropertyRepositoryImpl implements PropertyRepository {
 			LOGGER.error("Updating the modified property entity failed. The object was not found");
 			throw new IllegalStateException("Your update request could not be processed. Please contact support");
 		}
-		mergerAssistant.merge(existing, entity); 
+		mergerAssistant.merge(existing, entity, entityManager); 
 		return domainMapper.toDomain(existing); 
 	}
 
