@@ -11,6 +11,7 @@ import com.amoaful.apartment_management.apartment_infrastructure.merge.EntityMer
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityManager;
 
 /**
  * Implementation of {@link EntityMergerAssistant} Interface for {@link PropertyEntity} Entity
@@ -23,7 +24,7 @@ public class PropertyEntityMergerAssistant implements EntityMergerAssistant<Prop
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertyEntityMergerAssistant.class);
 
 	@Override
-	public void merge(PropertyEntity target, Property source) {
+	public void merge(PropertyEntity target, Property source, EntityManager entityManager) {
 		if (ParseUtil.isStrictNullOrBlank(source) || ParseUtil.isStrictNullOrBlank(target)) {
 			LOGGER.error("The source or target property entity object to merge is invalid.");
 			throw new IllegalArgumentException("Something went wrong. Please contact support.");
