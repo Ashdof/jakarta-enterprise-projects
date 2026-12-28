@@ -4,7 +4,8 @@ import jakarta.persistence.EntityManager;
 
 /**
  * Utility Interface for Manual Merging of Modified Entities
- * @param <T> Generic Entity
+ * @param <T> Generic Persistence Entity
+ * @param <E> Generic Domain Entity
  * 
  * @author Emmanuel Enchill 
  */
