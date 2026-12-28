@@ -2,8 +2,6 @@ package com.amoaful.apartment_management.apartment_application.records.property;
 
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
-
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
