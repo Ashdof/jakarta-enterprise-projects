@@ -4,6 +4,8 @@ import java.util.List;
 
 /**
  * Interface for Mapping Persistence Entity Objects to Domain Objects
+ * @param D the generic domain entity
+ * @param E the generic persistence entity
  * 
  * @author Emmanuel Enchill 
  */

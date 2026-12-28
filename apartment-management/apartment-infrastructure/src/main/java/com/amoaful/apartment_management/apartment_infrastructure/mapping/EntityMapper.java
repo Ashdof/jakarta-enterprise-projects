@@ -3,7 +3,9 @@ package com.amoaful.apartment_management.apartment_infrastructure.mapping;
 import java.util.List;
 
 /**
- * Interface for Mapping Domain Objects to Persistence Entity Objects 
+ * Interface for Mapping Domain Objects to Persistence Entity Objects
+ * @param E the generic persistence entity
+ * @param D the generic domain entity 
  * 
  * @author Emmanuel Enchill 
  */
