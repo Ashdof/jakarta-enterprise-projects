@@ -12,5 +12,6 @@ public record TenantSummaryResponse(
 	    String firstName,
 	    String lastName,
 	    String emailAddress,
-	    String phoneNumber
+	    String phoneNumber,
+	    String statusType
 ) {}
