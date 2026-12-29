@@ -1,8 +1,5 @@
 package com.amoaful.apartment_management.apartment_application.records.property;
 
-import java.util.UUID;
-
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
@@ -12,10 +9,7 @@ import jakarta.validation.constraints.Size;
  * @author Emmanuel Enchill
  */
 public record PropertyUpdateRequest(
-		
-		@NotNull(message = "Property identifier must not be null")
-		UUID id,
-		
+
 		@Size(max=255, message = "Property code must not exceed 255 characters")
 		String code, 
 		
@@ -42,9 +36,6 @@ public record PropertyUpdateRequest(
 		
 		@Size(max=1200, message = "Property description must not exceed 1200 characters")
 		String description,
-		
-		boolean active,
 
-		@NotNull(message = "Identifier of user must not be null")
-		UUID updatedBy
+		Boolean active
 ) {}
