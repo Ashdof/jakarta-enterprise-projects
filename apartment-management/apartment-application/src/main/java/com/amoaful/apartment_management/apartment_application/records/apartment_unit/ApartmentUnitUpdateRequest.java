@@ -1,9 +1,7 @@
 package com.amoaful.apartment_management.apartment_application.records.apartment_unit;
 
 import java.math.BigDecimal;
-import java.util.UUID;
 
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
@@ -14,9 +12,6 @@ import jakarta.validation.constraints.Size;
  */
 public record ApartmentUnitUpdateRequest(
 		
-		@NotNull(message = "Apartment unit identifier must not be null")
-		UUID id,
-
 		String unitNumber,
 
 		String apartmentUnitType,
@@ -41,8 +36,5 @@ public record ApartmentUnitUpdateRequest(
 		@Size(max=1200, message = "Apartment unit description must not exceed 1200 characters")
 		String description,
 
-		boolean active,
-
-		@NotNull(message = "Identifier of user must not be null")
-		UUID updatedBy
+		Boolean active
 ) {}

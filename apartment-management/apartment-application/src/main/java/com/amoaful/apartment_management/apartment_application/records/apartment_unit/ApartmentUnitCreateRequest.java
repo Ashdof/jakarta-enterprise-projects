@@ -46,10 +46,7 @@ public record ApartmentUnitCreateRequest(
 
 		@NotBlank(message = "Apartment unit status type must not be blank")
 		String unitStatusType,
-		
-		@Size(max=1200, message = "Apartment unit description must not exceed 1200 characters")
-		String description,
 
-		@NotNull(message = "Identifier of user must not be null")
-		UUID createdBy
+		@Size(max=1200, message = "Apartment unit description must not exceed 1200 characters")
+		String description
 ) {}
