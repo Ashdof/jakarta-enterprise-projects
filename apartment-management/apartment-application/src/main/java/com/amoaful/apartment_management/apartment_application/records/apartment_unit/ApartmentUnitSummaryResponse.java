@@ -2,9 +2,6 @@ package com.amoaful.apartment_management.apartment_application.records.apartment
 
 import java.util.UUID;
 
-import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentType;
-import com.amoaful.apartment_management.apartment_shared.enums.other.ApartmentUnitType;
-
 /**
  * Record for API Apartment Unit Summary Response Data Transfer Object
  * 
@@ -16,8 +13,8 @@ public record ApartmentUnitSummaryResponse(
 	    Integer floorNumber,
 	    Integer bedroomCount,
 	    Integer bathroomCount,
-	    ApartmentUnitType unitType,
+	    String apartmentUnitType,
 	    UUID propertyId,
 	    String propertyName,
-	    ApartmentType propertyType
+	    String propertyType
 ) {}
