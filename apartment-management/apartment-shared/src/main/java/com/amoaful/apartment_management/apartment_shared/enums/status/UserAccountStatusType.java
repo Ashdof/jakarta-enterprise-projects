@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import com.amoaful.apartment_management.apartment_shared.util.NormaliseUtil;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 /**
  * List of Types for User Account Status
@@ -29,7 +30,9 @@ public enum UserAccountStatusType {
 	}
 
 	public static Optional<UserAccountStatusType> fromLabel(String label) { 
-		Objects.requireNonNull(label, "Label for user account status type cannot be null");
+		if (ParseUtil.isNullOrBlank(label)) {
+            return Optional.empty();
+        }
 		String normalised = NormaliseUtil.normaliseNonSpacedLabel(label);
 		return Arrays.stream(values())
 				.filter(type -> type.label.equalsIgnoreCase(normalised))

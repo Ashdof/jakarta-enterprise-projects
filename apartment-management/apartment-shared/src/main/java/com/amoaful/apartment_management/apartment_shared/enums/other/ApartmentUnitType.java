@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import com.amoaful.apartment_management.apartment_shared.util.NormaliseUtil;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 /**
  * List of Type of Apartment Units
@@ -34,7 +35,9 @@ public enum ApartmentUnitType {
 	}
 
 	public static Optional<ApartmentUnitType> fromLabel(String label) {
-		Objects.requireNonNull(label, "Label for apartment unit type cannot be null");
+		if (ParseUtil.isNullOrBlank(label)) {
+            return Optional.empty();
+        }
 		String normalised = NormaliseUtil.normaliseSpacedLabel(label);
 		return Arrays.stream(values())
 				.filter(type -> type.label.equalsIgnoreCase(normalised))
