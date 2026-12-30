@@ -77,7 +77,7 @@ public class ApartmentUnitEntityMergerAssistant implements EntityMergerAssistant
 			LOGGER.info("Update description of apartment unit entity");
 		}
 		
-		if (!Objects.equals(source.isActive(),  target.isActive())) {
+		if (source.isActive() != null && !Objects.equals(source.isActive(),  target.isActive())) {
 			target.setActive(source.isActive());
 			LOGGER.info("Update active status of apartment unit entity");
 		}

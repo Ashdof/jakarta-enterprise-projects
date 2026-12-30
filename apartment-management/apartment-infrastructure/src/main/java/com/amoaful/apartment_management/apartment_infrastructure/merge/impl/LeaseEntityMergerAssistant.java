@@ -78,7 +78,7 @@ public class LeaseEntityMergerAssistant implements EntityMergerAssistant<LeaseEn
 			LOGGER.info("Update termination reason of lease entity");
 		}
 		
-		if (!Objects.equals(source.isActive(),  target.isActive())) {
+		if (source.isActive() != null && !Objects.equals(source.isActive(),  target.isActive())) {
 			target.setActive(source.isActive());
 			LOGGER.info("Update active status of lease entity");
 		}

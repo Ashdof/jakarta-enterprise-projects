@@ -75,7 +75,7 @@ public class PropertyEntityMergerAssistant implements EntityMergerAssistant<Prop
 			LOGGER.info("Update description of property entity");
 		}
 		
-		if (!Objects.equals(source.isActive(),  target.isActive())) {
+		if (source.isActive() != null && !Objects.equals(source.isActive(),  target.isActive())) {
 			target.setActive(source.isActive());
 			LOGGER.info("Update active status of property entity");
 		}

@@ -57,7 +57,7 @@ public class RentObligationEntityMergerAssistant implements EntityMergerAssistan
 			LOGGER.info("Update status type of rent obligation entity");
 		}
 		
-		if (!Objects.equals(source.isActive(),  target.isActive())) {
+		if (source.isActive() != null && !Objects.equals(source.isActive(),  target.isActive())) {
 			target.setActive(source.isActive());
 			LOGGER.info("Update active status of rent obligation entity");
 		}

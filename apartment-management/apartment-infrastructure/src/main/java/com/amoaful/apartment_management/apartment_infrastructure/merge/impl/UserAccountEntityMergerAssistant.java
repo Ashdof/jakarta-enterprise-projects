@@ -65,7 +65,7 @@ public class UserAccountEntityMergerAssistant implements EntityMergerAssistant<U
 			LOGGER.info("Update last logged-in period of user account entity");
 		}
 		
-		if (!Objects.equals(source.isActive(),  target.isActive())) {
+		if (source.isActive() != null && !Objects.equals(source.isActive(),  target.isActive())) {
 			target.setActive(source.isActive());
 			LOGGER.info("Update active status of user account entity");
 		}
