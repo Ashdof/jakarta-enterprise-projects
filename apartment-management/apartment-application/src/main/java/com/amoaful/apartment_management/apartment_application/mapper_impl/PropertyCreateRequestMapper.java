@@ -52,7 +52,6 @@ public class PropertyCreateRequestMapper implements RequestMapper<Property, Prop
 				"" : request.description().trim().toLowerCase(Locale.ROOT);
 
 		Property entity = Property.entityBuilder(code, name, propertyType, address, country, region, city, request.totalFloors())
-			.createdBy(request.createdBy())
 			.description(description)
 			.build();
 
@@ -89,7 +88,6 @@ public class PropertyCreateRequestMapper implements RequestMapper<Property, Prop
 							"" : request.description().trim().toLowerCase(Locale.ROOT);
 
 					return Property.entityBuilder(code, name, propertyType, address, country, region, city, request.totalFloors())
-						.createdBy(request.createdBy())
 						.description(description)
 						.build();
 				}).toList();
