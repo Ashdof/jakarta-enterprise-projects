@@ -48,7 +48,7 @@ public class PropertyResponseMapper implements ResponseMapper<Property, Property
 		}
 
 		PropertyResponse response = new PropertyResponse(
-				entity.getId(), entity.getCode(), entity.getName(), entity.getType(), entity.getAddress(), entity.getCountry(),
+				entity.getId(), entity.getCode(), entity.getName(), entity.getType().getLabel(), entity.getAddress(), entity.getCountry(),
 				entity.getRegion(), entity.getCity(), entity.getTotalFloors(), entity.getDescription(), dateCreated, timeCreated,
 				dateUpdated, timeUpdated, entity.isActive(), entity.getCreatedBy(), entity.getUpdatedBy());
 		
@@ -81,7 +81,7 @@ public class PropertyResponseMapper implements ResponseMapper<Property, Property
 					}
 
 					PropertyResponse response = new PropertyResponse(
-							entity.getId(), entity.getCode(), entity.getName(), entity.getType(), entity.getAddress(), entity.getCountry(),
+							entity.getId(), entity.getCode(), entity.getName(), entity.getType().getLabel(), entity.getAddress(), entity.getCountry(),
 							entity.getRegion(), entity.getCity(), entity.getTotalFloors(), entity.getDescription(), dateCreated, timeCreated,
 							dateUpdated, timeUpdated, entity.isActive(), entity.getCreatedBy(), entity.getUpdatedBy());
 					return response;
