@@ -9,8 +9,7 @@ import java.util.UUID;
  */
 public record TenantSummaryResponse(
 		UUID id,
-	    String firstName,
-	    String lastName,
+	    String fullname,
 	    String emailAddress,
 	    String phoneNumber,
 	    String statusType
