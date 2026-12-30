@@ -1,7 +1,12 @@
 package com.amoaful.apartment_management.apartment_shared.enums.access;
 
+import java.util.Arrays;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
+
+import com.amoaful.apartment_management.apartment_shared.util.NormaliseUtil;
+import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
 /**
  * List of User Roles and Permissions
@@ -80,4 +85,14 @@ public enum UserRole {
 	public boolean hasPermission(Permission permission) {
         return permissions.contains(permission);
     }
+	
+	public static Optional<UserRole> fromRole(String label) {
+		if (ParseUtil.isNullOrBlank(label)) {
+            return Optional.empty();
+        }
+		String normalised = NormaliseUtil.normaliseSpacedLabel(label);
+		return Arrays.stream(values())
+				.filter(type -> type.role.getLabel().equalsIgnoreCase(normalised))
+				.findFirst();
+	}
 }
