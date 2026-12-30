@@ -84,10 +84,10 @@ public class PropertyUpateRequestMapper implements RequestMapper<Property, Prope
 		if (request.totalFloors() != null || request.totalFloors() > 0) {
 			entity.setTotalFloors(request.totalFloors());
 		}
-		
-		entity.setId(request.id());
-		entity.setActive(request.active());
-		entity.setUpdatedBy(request.updatedBy());
+
+		if (request.active() != null) {
+			entity.setActive(request.active());
+		}
 
 		LOGGER.info("Mapped a property-update-request record to domain entity");
 		return entity;
@@ -155,9 +155,10 @@ public class PropertyUpateRequestMapper implements RequestMapper<Property, Prope
 						entity.setTotalFloors(request.totalFloors());
 					}
 					
-					entity.setId(request.id());
-					entity.setActive(request.active());
-					entity.setUpdatedBy(request.updatedBy());
+					if (request.active() != null) {
+						entity.setActive(request.active());
+					}
+
 					return entity;
 				}).toList();
 
