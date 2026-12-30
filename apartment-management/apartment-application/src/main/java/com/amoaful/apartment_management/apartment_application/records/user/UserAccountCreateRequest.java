@@ -1,6 +1,7 @@
 package com.amoaful.apartment_management.apartment_application.records.user;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -27,6 +28,7 @@ public record UserAccountCreateRequest(
 		String phoneNumber,
 		
 		@NotBlank(message = "Password of user must not be blank")
+		@Min(value=8, message = "Password of user must be at least 8 characters")
 		String password,
 
 		@NotBlank(message = "Role of user must not be blank")
