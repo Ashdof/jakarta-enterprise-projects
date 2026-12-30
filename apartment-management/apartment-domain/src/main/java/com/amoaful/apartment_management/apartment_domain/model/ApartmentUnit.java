@@ -27,7 +27,7 @@ public class ApartmentUnit implements Identity {
 	private BigDecimal monthlyRent;
 	private UnitStatusType statusType;
 	private String description;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
@@ -81,7 +81,7 @@ public class ApartmentUnit implements Identity {
 		return description;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -147,7 +147,7 @@ public class ApartmentUnit implements Identity {
 		this.description = description;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -241,7 +241,7 @@ public class ApartmentUnit implements Identity {
     	// Optional fields
     	private UUID id;
     	private String description;
-    	private boolean active;
+    	private Boolean active;
     	private UUID createdBy;
     	private LocalDateTime createdAt;
     	private UUID updatedBy;
@@ -272,7 +272,7 @@ public class ApartmentUnit implements Identity {
     		return this;
     	}
 
-    	public ApartmentUnitBuilder active(boolean active) {
+    	public ApartmentUnitBuilder active(Boolean active) {
     		this.active = active;
     		return this;
     	}

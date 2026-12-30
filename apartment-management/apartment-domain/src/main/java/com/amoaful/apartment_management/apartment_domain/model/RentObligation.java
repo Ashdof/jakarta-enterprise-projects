@@ -24,7 +24,7 @@ public class RentObligation implements Identity {
 	private BigDecimal amountDue;
 	private LocalDate dueDate;
 	private RentStatusType rentStatus;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
@@ -62,7 +62,7 @@ public class RentObligation implements Identity {
 		return rentStatus;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -112,7 +112,7 @@ public class RentObligation implements Identity {
 		this.rentStatus = rentStatus;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -195,7 +195,7 @@ public class RentObligation implements Identity {
     	
     	// Optional fields
     	private UUID id;
-    	private boolean active;
+    	private Boolean active;
     	private UUID createdBy;
     	private LocalDateTime createdAt;
     	private UUID updatedBy;
@@ -218,7 +218,7 @@ public class RentObligation implements Identity {
     		return this;
     	}
 
-    	public RentObligationBuilder active(boolean active) {
+    	public RentObligationBuilder active(Boolean active) {
     		this.active = active;
     		return this;
     	}

@@ -26,7 +26,7 @@ public class Property implements Identity {
 	private String description;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private UUID updatedBy;
 
@@ -75,7 +75,7 @@ public class Property implements Identity {
 		return description;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -145,7 +145,7 @@ public class Property implements Identity {
 		this.updatedAt = updatedAt;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -230,7 +230,7 @@ public class Property implements Identity {
 		private String description;
 		private LocalDateTime createdAt;
 		private LocalDateTime updatedAt;
-		private boolean active;
+		private Boolean active;
 		private UUID id;
 		private UUID createdBy;
 		private UUID updatedBy;
@@ -254,11 +254,11 @@ public class Property implements Identity {
 			return this;
 		}
 		
-		public PropertyBuilder active(boolean active) {
+		public PropertyBuilder active(Boolean active) {
 			this.active = active;
 			return this;
 		}
-		
+
 		public PropertyBuilder createdAt(LocalDateTime createdAt) {
 			this.createdAt = createdAt; 
 			return this;

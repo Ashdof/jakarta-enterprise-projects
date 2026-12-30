@@ -24,7 +24,7 @@ public class UserAccount implements Identity {
 	private UserAccountStatusType status;
 	private UserRole userRole;
 	private LocalDateTime lastLoggedinAt;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
@@ -74,7 +74,7 @@ public class UserAccount implements Identity {
 		return lastLoggedinAt;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -132,7 +132,7 @@ public class UserAccount implements Identity {
 		this.lastLoggedinAt = lastLoggedinAt;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -219,7 +219,7 @@ public class UserAccount implements Identity {
     	
     	// Optional fields
     	private UUID id;
-    	private boolean active;
+    	private Boolean active;
     	private UUID createdBy;
     	private LocalDateTime createdAt;
     	private UUID updatedBy;
@@ -245,7 +245,7 @@ public class UserAccount implements Identity {
     		return this;
     	}
 
-    	public UserAccountBuilder active(boolean active) {
+    	public UserAccountBuilder active(Boolean active) {
     		this.active = active;
     		return this;
     	}
@@ -269,7 +269,7 @@ public class UserAccount implements Identity {
     		this.updatedAt = updatedAt;
     		return this;
     	}
-    	
+
     	public UserAccount build() {
     		return new UserAccount(this);
     	}

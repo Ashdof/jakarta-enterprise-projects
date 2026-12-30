@@ -27,7 +27,7 @@ public class Tenant implements Identity {
 	private String emergencyName;
 	private String emergencyContact;
 	private TenantStatusType statusType;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
@@ -82,7 +82,7 @@ public class Tenant implements Identity {
 		return statusType;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -148,7 +148,7 @@ public class Tenant implements Identity {
 		this.statusType = statusType;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -265,7 +265,7 @@ public class Tenant implements Identity {
     	// Optional fields
     	private List<Lease> leaseList;
     	private UUID id;
-    	private boolean active;
+    	private Boolean active;
     	private UUID createdBy;
     	private LocalDateTime createdAt;
     	private UUID updatedBy;
@@ -297,7 +297,7 @@ public class Tenant implements Identity {
     		return this;
     	}
 
-    	public TenantBuilder active(boolean active) {
+    	public TenantBuilder active(Boolean active) {
     		this.active = active;
     		return this;
     	}

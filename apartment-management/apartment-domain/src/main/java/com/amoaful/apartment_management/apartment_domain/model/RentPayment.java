@@ -24,7 +24,7 @@ public class RentPayment implements Identity {
 	private PaymentMethodType paymentMethod;
 	private UserAccount recordedBy;
 	private String notes;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
@@ -66,7 +66,7 @@ public class RentPayment implements Identity {
 		return notes;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -120,7 +120,7 @@ public class RentPayment implements Identity {
 		this.notes = notes;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -204,7 +204,7 @@ public class RentPayment implements Identity {
     	
     	// Optional fields
     	private UUID id;
-    	private boolean active;
+    	private Boolean active;
     	private UUID createdBy;
     	private LocalDateTime createdAt;
     	private UUID updatedBy;
@@ -228,7 +228,7 @@ public class RentPayment implements Identity {
     		return this;
     	}
 
-    	public RentPaymentBuilder active(boolean active) {
+    	public RentPaymentBuilder active(Boolean active) {
     		this.active = active;
     		return this;
     	}

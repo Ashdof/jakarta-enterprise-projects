@@ -29,7 +29,7 @@ public class Lease implements Identity {
 	private LeaseStatusType leaseStatus;
 	private LocalDate terminationDate;
 	private String terminationReason;
-	private boolean active;
+	private Boolean active;
 	private UUID createdBy;
 	private LocalDateTime createdAt;
 	private UUID updatedBy;
@@ -87,7 +87,7 @@ public class Lease implements Identity {
 		return terminationReason;
 	}
 
-	public boolean isActive() {
+	public Boolean isActive() {
 		return active;
 	}
 
@@ -157,7 +157,7 @@ public class Lease implements Identity {
 		this.terminationReason = terminationReason;
 	}
 
-	public void setActive(boolean active) {
+	public void setActive(Boolean active) {
 		this.active = active;
 	}
 
@@ -253,7 +253,7 @@ public class Lease implements Identity {
     	private UUID id;
     	private LocalDate terminationDate;
     	private String terminationReason;
-    	private boolean active;
+    	private Boolean active;
     	private UUID createdBy;
     	private LocalDateTime createdAt;
     	private UUID updatedBy;
@@ -289,7 +289,7 @@ public class Lease implements Identity {
     		return this;
     	}
 
-    	public LeaseBuilder active(boolean active) {
+    	public LeaseBuilder active(Boolean active) {
     		this.active = active;
     		return this;
     	}
