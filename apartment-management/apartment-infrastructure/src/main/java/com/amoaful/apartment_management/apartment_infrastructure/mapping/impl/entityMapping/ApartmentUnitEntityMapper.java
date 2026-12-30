@@ -45,8 +45,11 @@ public class ApartmentUnitEntityMapper implements EntityMapper<ApartmentUnitEnti
 		ApartmentUnitEntity entity = new ApartmentUnitEntity();
 		
 		entity.setId(domain.getId());
-		entity.setActive(domain.isActive());
 		
+		if (domain.isActive() != null) {
+			entity.setActive(domain.isActive());
+		}
+
 		if (!ParseUtil.isStrictNullOrBlank(domain.getProperty())) {
 			PropertyEntity prop = propertyMapper.toEntity(domain.getProperty());
 			entity.setProperty(prop);

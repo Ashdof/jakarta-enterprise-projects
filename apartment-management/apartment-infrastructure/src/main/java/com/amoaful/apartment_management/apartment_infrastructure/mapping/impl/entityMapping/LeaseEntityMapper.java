@@ -48,7 +48,10 @@ public class LeaseEntityMapper implements EntityMapper<LeaseEntity, Lease> {
 		LeaseEntity entity = new LeaseEntity();
 		
 		entity.setId(domain.getId());
-		entity.setActive(domain.isActive());
+
+		if (domain.isActive() != null) {
+			entity.setActive(domain.isActive());
+		}
 		
 		if (!ParseUtil.isStrictNullOrBlank(domain.getTenant())) {
 			TenantEntity tenant = tenantMapper.toEntity(domain.getTenant());

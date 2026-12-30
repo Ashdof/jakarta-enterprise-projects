@@ -34,7 +34,10 @@ public class PropertyEntityMapper implements EntityMapper<PropertyEntity, Proper
 		
 		PropertyEntity entity = new PropertyEntity();
 		entity.setId(domain.getId());
-		entity.setActive(domain.isActive());
+
+		if (domain.isActive() != null) {
+			entity.setActive(domain.isActive());
+		}
 
 		if (!ParseUtil.isNullOrBlank(domain.getCode())) {
 			entity.setCode(domain.getCode());

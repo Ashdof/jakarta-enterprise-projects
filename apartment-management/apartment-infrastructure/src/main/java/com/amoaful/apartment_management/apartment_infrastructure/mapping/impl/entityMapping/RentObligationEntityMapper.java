@@ -45,7 +45,10 @@ public class RentObligationEntityMapper implements EntityMapper<RentObligationEn
 		RentObligationEntity entity = new RentObligationEntity();
 
 		entity.setId(domain.getId());
-		entity.setActive(domain.isActive());
+
+		if (domain.isActive() != null) {
+			entity.setActive(domain.isActive());
+		}
 
 		if (!ParseUtil.isStrictNullOrBlank(domain.getLease())) {
 			LeaseEntity lease = leaseMapper.toEntity(domain.getLease());

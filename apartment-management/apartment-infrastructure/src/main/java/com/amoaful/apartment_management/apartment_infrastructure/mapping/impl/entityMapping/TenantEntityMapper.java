@@ -35,7 +35,10 @@ public class TenantEntityMapper implements EntityMapper<TenantEntity, Tenant> {
 		TenantEntity entity = new TenantEntity();
 		
 		entity.setId(domain.getId());
-		entity.setActive(domain.isActive());
+
+		if (domain.isActive() != null) {
+			entity.setActive(domain.isActive());
+		}
 		
 		if (!ParseUtil.isNullOrBlank(domain.getLastname())) {
 			entity.setLastname(domain.getLastname());
