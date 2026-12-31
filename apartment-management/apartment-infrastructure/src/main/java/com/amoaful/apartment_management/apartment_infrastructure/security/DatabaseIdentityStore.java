@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import com.amoaful.apartment_management.apartment_domain.model.UserAccount;
 import com.amoaful.apartment_management.apartment_domain.repository.UserAccountRepository;
+import com.amoaful.apartment_management.apartment_domain.service.PasswordHashConfiguration;
 import com.amoaful.apartment_management.apartment_shared.enums.status.UserAccountStatusType;
 import com.amoaful.apartment_management.apartment_shared.util.ParseUtil;
 
@@ -17,7 +18,6 @@ import jakarta.security.enterprise.credential.Credential;
 import jakarta.security.enterprise.credential.UsernamePasswordCredential;
 import jakarta.security.enterprise.identitystore.CredentialValidationResult;
 import jakarta.security.enterprise.identitystore.IdentityStore;
-import jakarta.security.enterprise.identitystore.Pbkdf2PasswordHash;
 
 /**
  * Implementation of {@link IdentityStore} for User Authentication Credential Validation
@@ -29,12 +29,12 @@ public class DatabaseIdentityStore implements IdentityStore {
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(DatabaseIdentityStore.class);
 
-	private final Pbkdf2PasswordHash passwordHash;
+	private final PasswordHashConfiguration passwordConfig;
 	private final UserAccountRepository repository;
 	
 	@Inject
-	public DatabaseIdentityStore(Pbkdf2PasswordHash passwordHash, UserAccountRepository reposity) {
-		this.passwordHash = Objects.requireNonNull(passwordHash, "Jakarta Pbkdf2PasswordHash must not be null");
+	public DatabaseIdentityStore(PasswordHashConfiguration passwordConfig, UserAccountRepository reposity) {
+		this.passwordConfig = Objects.requireNonNull(passwordConfig, "Configuration for password encoding must not be null");
 		this.repository = Objects.requireNonNull(reposity, "Repository for user account must not be null");
 	}
 	
@@ -70,11 +70,11 @@ public class DatabaseIdentityStore implements IdentityStore {
 			return CredentialValidationResult.INVALID_RESULT;
 		}
 		
-		if (!(passwordHash.verify(password, user.getPassword()))) {
+		if (!(passwordConfig.verify(password, user.getPassword()))) {
 			LOGGER.info("Validating user credentials failed due to mismatched passwords.");
 			return CredentialValidationResult.INVALID_RESULT;
 		}
-		
+
 		LOGGER.info("Validated user credentials");
 
 		return new CredentialValidationResult(
