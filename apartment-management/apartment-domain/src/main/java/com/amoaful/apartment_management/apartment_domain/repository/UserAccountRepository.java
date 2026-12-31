@@ -19,4 +19,6 @@ public interface UserAccountRepository {
 
 	Optional<UserAccount> retrieveById(UUID id);
 	Optional<UserAccount> retrieveByEmail(String email);
+
+	Optional<UUID> retrieveIdByEmail(String email);
 }
