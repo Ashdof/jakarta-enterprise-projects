@@ -38,6 +38,11 @@ public class DatabaseIdentityStore implements IdentityStore {
 		this.repository = Objects.requireNonNull(reposity, "Repository for user account must not be null");
 	}
 	
+	public DatabaseIdentityStore() {
+		this.passwordConfig = null;
+		this.repository = null;
+	}
+
 	@Override
 	public CredentialValidationResult validate(Credential credential) {
 		LOGGER.info("Validating user credentials");
