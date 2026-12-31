@@ -98,4 +98,20 @@ public class UserAccountRepositoryImpl implements UserAccountRepository {
 		UserAccount entity = domainMapper.toDomain(entityList.getFirst());
 		return Optional.of(entity);
 	}
+
+	@Override
+	public Optional<UserAccount> retrieveByEmail(String email) {
+		LOGGER.info("Retrieve the user account entity object by email address");
+		String query = "FROM UserAccountEntity entity "
+				+ "WHERE entity.emailAddress = :objEmail";
+		List<UserAccountEntity> entityList = entityManager
+				.createQuery(query, UserAccountEntity.class)
+				.setParameter("objEmail", email)
+				.getResultList();
+		if (ParseUtil.isNullOrBlank(entityList)) {
+			return Optional.empty();
+		}
+		UserAccount entity = domainMapper.toDomain(entityList.getFirst());
+		return Optional.of(entity);
+	}
 }
