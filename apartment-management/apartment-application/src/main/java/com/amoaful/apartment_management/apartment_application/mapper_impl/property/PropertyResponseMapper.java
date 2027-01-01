@@ -1,4 +1,4 @@
-package com.amoaful.apartment_management.apartment_application.mapper_impl;
+package com.amoaful.apartment_management.apartment_application.mapper_impl.property;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
