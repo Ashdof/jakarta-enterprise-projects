@@ -9,6 +9,7 @@ import com.amoaful.apartment_management.apartment_application.mapper.ResponseMap
 import com.amoaful.apartment_management.apartment_application.records.property.PropertyCreateRequest;
 import com.amoaful.apartment_management.apartment_application.records.property.PropertyResponse;
 import com.amoaful.apartment_management.apartment_application.records.property.PropertyUpdateRequest;
+import com.amoaful.apartment_management.apartment_application.service.CurrentUserProvider;
 import com.amoaful.apartment_management.apartment_application.service.PropertyService;
 import com.amoaful.apartment_management.apartment_domain.model.Property;
 import com.amoaful.apartment_management.apartment_domain.repository.PropertyRepository;
@@ -26,16 +27,18 @@ import jakarta.inject.Inject;
 public class PropertyServiceImpl implements PropertyService {
 
 	private final PropertyRepository repository;
+	private final CurrentUserProvider userProvider;
 	
 	private final RequestMapper<Property, PropertyCreateRequest> createMapper;
 	private final RequestMapper<Property, PropertyUpdateRequest> updateMapper;
 	private final ResponseMapper<Property, PropertyResponse> responseMapper;
 	
 	@Inject
-	public PropertyServiceImpl(PropertyRepository repository, RequestMapper<Property, PropertyCreateRequest> createMapper, RequestMapper<Property, PropertyUpdateRequest> updateMapper, 
-			ResponseMapper<Property, PropertyResponse> responseMapper) {
-		
+	public PropertyServiceImpl(PropertyRepository repository, CurrentUserProvider userProvider, RequestMapper<Property, PropertyCreateRequest> createMapper, 
+			RequestMapper<Property, PropertyUpdateRequest> updateMapper, ResponseMapper<Property, PropertyResponse> responseMapper) {
+
 		this.repository = Objects.requireNonNull(repository, "Repository for property cannot be null");
+		this.userProvider = Objects.requireNonNull(userProvider, "Current user provider utility cannot be null");
 		
 		this.createMapper = Objects.requireNonNull(createMapper, "Create mapper for property cannot be null");
 		this.updateMapper = Objects.requireNonNull(updateMapper, "Update mapper for property cannot be null");
@@ -44,6 +47,7 @@ public class PropertyServiceImpl implements PropertyService {
 	
 	public PropertyServiceImpl() {
 		this.repository = null;
+		this.userProvider = null;
 		this.createMapper = null;
 		this.updateMapper = null;
 		this.responseMapper = null;
@@ -52,6 +56,8 @@ public class PropertyServiceImpl implements PropertyService {
 	@Override
 	public PropertyResponse save(PropertyCreateRequest request) {
 		Property property = createMapper.toEntity(request);
+		UUID userId = userProvider.getCurrentUserId();
+		property.setCreatedBy(userId);
 		Property entity = this.repository.persist(property);
 		return responseMapper.toResponse(entity);
 	}
@@ -59,6 +65,8 @@ public class PropertyServiceImpl implements PropertyService {
 	@Override
 	public PropertyResponse update(PropertyUpdateRequest request) {
 		Property property = updateMapper.toEntity(request);
+		UUID userId = userProvider.getCurrentUserId();
+		property.setUpdatedBy(userId);
 		Property entity = this.repository.modify(property);
 		return responseMapper.toResponse(entity);
 	}
